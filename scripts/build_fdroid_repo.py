@@ -13,16 +13,19 @@ import sys
 import urllib.parse
 import urllib.request
 
+# (slug, name, pkg_id, summary, fallback_tag, prefer_beta_over_dev)
 APPS_CFG = [
-    ("fossrevive/madhumangal", "Madhumangal Beta", "io.github.fossrevive.madhumangal.beta", "Offline-first AI personal assistant with OCR, QR, and local voice.", "v0.2.0-beta.7"),
-    ("fossrevive/madhu-qr", "Madhu QR", "io.github.fossrevive.qr", "Zero-permission on-screen UPI & QR scanner.", "v0.1.0-dev"),
-    ("fossrevive/madhu-stt", "Madhu STT", "io.github.fossrevive.stt", "Shared offline Sherpa-ONNX speech-to-text & diarization plugin.", "v0.1.0-dev"),
-    ("fossrevive/madhu-toggles", "Madhu Toggles", "io.github.fossrevive.toggles", "Custom Quick Settings toggles utility (zero Internet).", "v0.1.0-dev"),
-    ("fossrevive/madhu-assistant", "Madhu Assistant", "io.github.fossrevive.assistant", "Modular plugin-host assistant shell (zero Internet).", "v0.1.0-dev"),
-    ("fossrevive/madhu-db-viewer", "Madhu DB Viewer", "io.github.fossrevive.dbviewer", "Offline SQLite/Room developer database inspector.", "v0.1.0-dev"),
+    ("fossrevive/madhumangal", "Madhumangal Beta", "io.github.fossrevive.madhumangal.beta", "Offline-first AI personal assistant with OCR, QR, and local voice.", "v0.2.0-beta.7", True),
+    ("fossrevive/madhu-qr", "Madhu QR", "io.github.fossrevive.qr", "Zero-permission on-screen UPI & QR scanner.", "v0.1.0-dev", False),
+    ("fossrevive/madhu-stt", "Madhu STT", "io.github.fossrevive.stt", "Shared offline Sherpa-ONNX speech-to-text & diarization plugin.", "v0.1.0-dev", False),
+    ("fossrevive/madhu-toggles", "Madhu Toggles", "io.github.fossrevive.toggles", "Custom Quick Settings toggles utility (zero Internet).", "v0.1.0-dev", False),
+    ("fossrevive/madhu-assistant", "Madhu Assistant", "io.github.fossrevive.assistant", "Modular plugin-host assistant shell (zero Internet).", "v0.1.0-dev", False),
+    ("fossrevive/madhu-db-viewer", "Madhu DB Viewer", "io.github.fossrevive.dbviewer", "Offline SQLite/Room developer database inspector.", "v0.1.0-dev", False),
 ]
 REPO_URL = "https://fossrevive.github.io/fdroid-repo/repo"
 OBTAINIUM_RAW_URL = "https://raw.githubusercontent.com/fossrevive/.github/main/fossrevive-obtainium.json"
+STABLE_SEMVER_RE = re.compile(r"^v([1-9]\d*)\.\d+\.\d+$")
+EPHEMERAL_DEV_RE = re.compile(r"^dev-\d{8}-\d{4}$", re.IGNORECASE)
 
 
 def gh_get_json(url: str, token: str) -> object:
@@ -34,8 +37,29 @@ def gh_get_json(url: str, token: str) -> object:
         return json.loads(resp.read().decode("utf-8", errors="replace"))
 
 
+def select_release(rels: list[dict], prefer_beta_over_dev: bool) -> dict | None:
+    valid = [
+        r for r in rels
+        if not r.get("draft") and any(str(a.get("name", "")).endswith(".apk") for a in (r.get("assets") or []))
+    ]
+    if not valid:
+        return None
+    if prefer_beta_over_dev:
+        for r in valid:
+            t = str(r.get("tag_name") or "")
+            if r.get("prerelease") is False and STABLE_SEMVER_RE.match(t):
+                return r
+        for r in valid:
+            t = str(r.get("tag_name") or "").lower()
+            if "-beta" in t and not EPHEMERAL_DEV_RE.match(t):
+                return r
+        for r in valid:
+            if not EPHEMERAL_DEV_RE.match(str(r.get("tag_name") or "")):
+                return r
+    return valid[0]
+
+
 def fetch_obtainium_pack() -> tuple[str, str]:
-    """Fetch Obtainium JSON pack for same-origin download + obtainium://apps/ deep link."""
     try:
         req = urllib.request.Request(OBTAINIUM_RAW_URL, headers={"User-Agent": "fossrevive-fdroid-builder"})
         with urllib.request.urlopen(req, timeout=30) as resp:
@@ -44,8 +68,7 @@ def fetch_obtainium_pack() -> tuple[str, str]:
         apps_arr = obj.get("apps") if isinstance(obj, dict) else []
         if isinstance(apps_arr, list) and apps_arr:
             compact = json.dumps(apps_arr, separators=(",", ":"))
-            deep_uri = "obtainium://apps/" + urllib.parse.quote(compact, safe="")
-            return raw_txt, deep_uri
+            return raw_txt, "obtainium://apps/" + urllib.parse.quote(compact, safe="")
     except Exception as exc:
         print(f"WARN: failed fetching obtainium pack: {exc!r}", flush=True)
     return '{"apps":[]}\n', "obtainium://add/https://github.com/fossrevive/madhumangal"
@@ -107,15 +130,15 @@ def render_index_html(
         '    </div>\n'
         '    <div class="card" id="obtainium">\n'
         '      <h2>Obtainium — 1-Tap Setup &amp; JSON Download</h2>\n'
-        '      <p class="muted">Prefer direct GitHub Releases auto-updates via Obtainium? Choose either 1-tap import (if Obtainium is installed) or download the JSON pack below.</p>\n'
+        '      <p class="muted">Prefer direct GitHub Releases auto-updates via Obtainium? Use 1-tap import (if installed) or download the JSON pack below.</p>\n'
         '      <div class="cta-row">\n'
         f'        <a class="btn alt" href="{html.escape(obtainium_deep_uri, quote=True)}">+ Open in Obtainium (All 6 Apps)</a>\n'
         '        <a class="btn ghost" href="fossrevive-obtainium.json" download="fossrevive-obtainium.json">Download fossrevive-obtainium.json</a>\n'
         '        <a class="btn ghost" href="https://github.com/ImranR98/Obtainium/releases">Get Obtainium</a>\n'
         '      </div>\n'
         '      <ol>\n'
-        '        <li><strong>Fastest (Obtainium already installed):</strong> Tap <em>+ Open in Obtainium (All 6 Apps)</em> and confirm the import dialog.</li>\n'
-        '        <li><strong>Manual JSON Import:</strong> Tap <em>Download fossrevive-obtainium.json</em>, then open <strong>Obtainium</strong> &rarr; <em>Import/Export</em> &rarr; <em>Obtainium Import</em> and pick the downloaded file.</li>\n'
+        '        <li><strong>Fastest (Obtainium already installed):</strong> Tap <em>+ Open in Obtainium (All 6 Apps)</em> and confirm import.</li>\n'
+        '        <li><strong>Manual JSON Import:</strong> Tap <em>Download fossrevive-obtainium.json</em>, then open <strong>Obtainium</strong> &rarr; <em>Import/Export</em> &rarr; <em>Obtainium Import</em> and select the file.</li>\n'
         '      </ol>\n'
         '    </div>\n'
         '    <div class="card" id="apps">\n'
@@ -159,7 +182,7 @@ def main() -> int:
     )
     m_fp = re.search(r"SHA256:\s*([0-9A-Fa-f:]+)", kt_out)
     if not m_fp:
-        print("ERROR: could not parse SHA256 fingerprint from keytool output", flush=True)
+        print("ERROR: could not parse SHA256 fingerprint", flush=True)
         return 1
     fp_hex = m_fp.group(1).replace(":", "").upper()
     fp_spaced = " ".join(fp_hex[i : i + 4] for i in range(0, len(fp_hex), 4))
@@ -174,14 +197,11 @@ def main() -> int:
     meta_dir.mkdir(parents=True)
 
     downloaded: list[tuple[str, str, str, str, str, int]] = []
-    for slug, name, pkg_id, summary, fallback_tag in APPS_CFG:
-        rels = gh_get_json(f"https://api.github.com/repos/{slug}/releases?per_page=10", tok)
+    for slug, name, pkg_id, summary, fallback_tag, prefer_beta in APPS_CFG:
+        rels = gh_get_json(f"https://api.github.com/repos/{slug}/releases?per_page=15", tok)
         if not isinstance(rels, list):
             continue
-        target_rel = next(
-            (r for r in rels if not r.get("draft") and any(str(a.get("name", "")).endswith(".apk") for a in (r.get("assets") or []))),
-            None,
-        )
+        target_rel = select_release(rels, prefer_beta_over_dev=prefer_beta)
         if not target_rel:
             print(f"WARN: no APK release found for {slug}", flush=True)
             continue
