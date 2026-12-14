@@ -20,7 +20,7 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq fdroidserver openjdk-17-jdk-headless aapt apksigner python3-pil python3-qrcode
 
-      - name: Build signed F-Droid repo index and Add/Obtainium Page
+      - name: Build dual-channel signed F-Droid repos (/repo & /dev-repo) and Setup Page
         env:
           GITHUB_TOKEN: ${{ github.token }}
           FDROID_KEYSTORE_B64: ${{ secrets.FDROID_KEYSTORE_B64 }}
@@ -37,9 +37,9 @@ jobs:
           git config user.name "fossrevive-bot"
           git config user.email "fossrevive@proton.me"
           git add -A
-          git commit -m "chore(fdroid): update signed F-Droid repo index and add page"
+          git commit -m "chore(fdroid): update dual-channel signed F-Droid repos and setup page"
           git push --force "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages:gh-pages
 
-      - name: Scrub temporary keystore and config
+      - name: Scrub temporary keystores and configs
         if: always()
-        run: rm -f "$RUNNER_TEMP/fossrevive-fdroid-repo.p12" "$RUNNER_TEMP/fdroid_site/config.yml"
+        run: rm -rf "$RUNNER_TEMP/fossrevive-fdroid-repo.p12" "$RUNNER_TEMP/fdroid_official/config.yml" "$RUNNER_TEMP/fdroid_dev/config.yml"
