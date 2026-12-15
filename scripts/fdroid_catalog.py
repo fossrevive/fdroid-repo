@@ -1,4 +1,4 @@
-"""App catalog, dual-channel config, Fastlane metadata & HTML page renderer for FOSSRevive F-Droid."""
+"""App catalog, maturity-gated dual-channel config, Fastlane metadata & HTML renderer."""
 from __future__ import annotations
 
 import html
@@ -9,7 +9,7 @@ import zipfile
 
 BASE_PAGES_URL = "https://fossrevive.github.io/fdroid-repo"
 OFFICIAL_REPO_URL = f"{BASE_PAGES_URL}/repo"
-DEV_REPO_URL = f"{BASE_PAGES_URL}/dev/repo"  # fdroidserver requires repo_url to end with /repo
+DEV_REPO_URL = f"{BASE_PAGES_URL}/dev/repo"
 REPO_URL = OFFICIAL_REPO_URL
 OBTAINIUM_RAW_URL = "https://raw.githubusercontent.com/fossrevive/.github/main/fossrevive-obtainium.json"
 
@@ -19,11 +19,12 @@ CHANNELS_CFG = [
         "subdir": "repo",
         "url": OFFICIAL_REPO_URL,
         "repo_name": "FOSSRevive Official Repo",
-        "repo_description": "Official public channel: Madhumangal Beta + core offline companion apps (up to 5 past releases each).",
+        "repo_description": "Public Beta & General releases only (no raw dev builds; up to 5 past releases per app).",
         "badge_text": "FR",
         "badge_color": (28, 126, 214),
         "qr_filename": "fdroid-qr.png",
         "include_ephemeral": False,
+        "require_mature_track": True,
         "max_releases_per_app": 5,
         "app_slugs": [
             "fossrevive/madhumangal",
@@ -37,11 +38,12 @@ CHANNELS_CFG = [
         "subdir": "dev/repo",
         "url": DEV_REPO_URL,
         "repo_name": "FOSSRevive Dev & All-Variants Repo",
-        "repo_description": "Opt-in developer channel: all 6 FOSSRevive apps (including Madhu Assistant & DB Viewer) plus rolling dev builds and release history.",
+        "repo_description": "Dev & pre-release/alpha builds across all 6 FOSSRevive apps (including Madhu Assistant & DB Viewer).",
         "badge_text": "DEV",
         "badge_color": (124, 58, 237),
         "qr_filename": "fdroid-dev-qr.png",
         "include_ephemeral": True,
+        "require_mature_track": False,
         "max_releases_per_app": 5,
         "app_slugs": [
             "fossrevive/madhumangal",
@@ -172,7 +174,6 @@ APPS_BY_SLUG = {a["slug"]: a for a in APPS_CFG}
 
 
 def make_badge_icon_png(badge: str, rgb: tuple[int, int, int], out_path: pathlib.Path) -> None:
-    """Render a crisp 512x512 PNG icon when an APK only ships XML adaptive icons."""
     from PIL import Image, ImageDraw, ImageFont
 
     img = Image.new("RGBA", (512, 512), (0, 0, 0, 0))
@@ -180,10 +181,7 @@ def make_badge_icon_png(badge: str, rgb: tuple[int, int, int], out_path: pathlib
     dr.rounded_rectangle([24, 24, 488, 488], radius=108, fill=(*rgb, 255))
     dr.rounded_rectangle([46, 46, 466, 466], radius=90, outline=(255, 255, 255, 95), width=8)
     font = None
-    for fp in (
-        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
-        "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
-    ):
+    for fp in ("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"):
         if os.path.exists(fp):
             font = ImageFont.truetype(fp, 175 if len(badge) <= 2 else 135)
             break
@@ -196,10 +194,7 @@ def make_badge_icon_png(badge: str, rgb: tuple[int, int, int], out_path: pathlib
     img.save(out_path, format="PNG", optimize=True)
 
 
-def extract_or_generate_icon(
-    apk_path: pathlib.Path, aapt_icons: list[str], badge: str, rgb: tuple[int, int, int], out_path: pathlib.Path
-) -> str:
-    """Extract highest-res raster PNG/WebP icon from APK; fallback to crisp branded 512x512 PNG."""
+def extract_or_generate_icon(apk_path: pathlib.Path, aapt_icons: list[str], badge: str, rgb: tuple[int, int, int], out_path: pathlib.Path) -> str:
     from PIL import Image
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -208,11 +203,7 @@ def extract_or_generate_icon(
             names = set(zf.namelist())
             candidates = [p for p in aapt_icons if p in names and p.lower().endswith((".png", ".webp"))]
             if not candidates:
-                raster = [
-                    n for n in names
-                    if "ic_launcher" in n.lower() and n.lower().endswith((".png", ".webp"))
-                    and not any(x in n.lower() for x in ("foreground", "background", "monochrome"))
-                ]
+                raster = [n for n in names if "ic_launcher" in n.lower() and n.lower().endswith((".png", ".webp")) and not any(x in n.lower() for x in ("foreground", "background", "monochrome"))]
                 rank = {"xxxhdpi": 0, "xxhdpi": 1, "xhdpi": 2, "hdpi": 3, "mdpi": 4}
                 raster.sort(key=lambda n: (min((v for k, v in rank.items() if k in n.lower()), default=5), -zf.getinfo(n).file_size))
                 candidates = raster
@@ -226,29 +217,18 @@ def extract_or_generate_icon(
     return f"generated:{badge}"
 
 
-def write_app_metadata(
-    meta_dir: pathlib.Path, pkg_id: str, app: dict, apk_path: pathlib.Path, aapt_icons: list[str]
-) -> str:
-    """Write both F-Droid YAML metadata and Fastlane en-US metadata + icon.png."""
+def write_app_metadata(meta_dir: pathlib.Path, pkg_id: str, app: dict, apk_path: pathlib.Path, aapt_icons: list[str]) -> str:
     meta_dir.mkdir(parents=True, exist_ok=True)
     display_name = app["dev_name"] if pkg_id.endswith(".dev") and app.get("dev_name") else app["name"]
     cats_yaml = "\n".join(f"  - {c}" for c in app["categories"])
     desc_indented = "\n".join(("  " + ln if ln else "") for ln in app["description"].splitlines())
     yml_txt = (
-        f"Categories:\n{cats_yaml}\n"
-        "License: AGPL-3.0-or-later\n"
-        "AuthorName: FOSSRevive\n"
-        "AuthorEmail: fossrevive@proton.me\n"
-        "WebSite: https://github.com/fossrevive\n"
-        f"SourceCode: https://github.com/{app['slug']}\n"
-        f"IssueTracker: https://github.com/{app['slug']}/issues\n"
-        f"Name: {display_name}\n"
-        f"AutoName: {display_name}\n"
-        f"Summary: {app['summary']}\n"
-        f"Description: |\n{desc_indented}\n"
+        f"Categories:\n{cats_yaml}\nLicense: AGPL-3.0-or-later\nAuthorName: FOSSRevive\nAuthorEmail: fossrevive@proton.me\n"
+        f"WebSite: https://github.com/fossrevive\nSourceCode: https://github.com/{app['slug']}\n"
+        f"IssueTracker: https://github.com/{app['slug']}/issues\nName: {display_name}\nAutoName: {display_name}\n"
+        f"Summary: {app['summary']}\nDescription: |\n{desc_indented}\n"
     )
     (meta_dir / f"{pkg_id}.yml").write_text(yml_txt, encoding="utf-8")
-
     fl_dir = meta_dir / pkg_id / "en-US"
     fl_dir.mkdir(parents=True, exist_ok=True)
     (fl_dir / "title.txt").write_text(display_name + "\n", encoding="utf-8")
@@ -258,27 +238,22 @@ def write_app_metadata(
 
 
 def render_index_html(channels_built: list[dict], fp_spaced: str, obtainium_deep_uri: str) -> str:
-    """Render dual-channel F-Droid Add Page + Channel Switch Guide + Obtainium Setup."""
     official = next((c for c in channels_built if c["id"] == "official"), channels_built[0])
     dev = next((c for c in channels_built if c["id"] == "dev"), official)
     all_apps = dev["apps"]
-
-    rows_html = []
     official_pkgs = {a["pkg_id"] for a in official["apps"]}
+    rows_html = []
     for d in all_apps:
-        ch_badge = "Official + Dev" if d["pkg_id"] in official_pkgs else "Dev Channel Only"
+        ch_badge = "Official (/repo) + Dev (/dev/repo)" if d["pkg_id"] in official_pkgs else "Dev Channel Only (/dev/repo)"
         tags_disp = ", ".join(f"<code>{html.escape(t)}</code>" for t in d.get("tags", [d["tag"]]))
         rows_html.append(
             f"<tr><td><strong>{html.escape(d['name'])}</strong><br><small>{html.escape(d['summary'])}</small></td>"
-            f"<td><code>{html.escape(d['pkg_id'])}</code></td>"
-            f"<td>{html.escape(ch_badge)}<br><small>{tags_disp} ({d['versions_count']} ver)</small></td>"
+            f"<td><code>{html.escape(d['pkg_id'])}</code></td><td>{html.escape(ch_badge)}<br><small>{tags_disp} ({d['versions_count']} ver)</small></td>"
             f"<td><a href='https://github.com/{html.escape(d['slug'])}/releases'>Releases</a></td></tr>"
         )
-
     return (
-        '<!doctype html>\n<html lang="en">\n<head>\n  <meta charset="utf-8" />\n'
-        '  <meta name="viewport" content="width=device-width, initial-scale=1" />\n'
-        '  <title>FOSSRevive — Multi-Channel F-Droid Repo &amp; Obtainium Setup</title>\n  <style>\n'
+        '<!doctype html>\n<html lang="en">\n<head>\n  <meta charset="utf-8" />\n  <meta name="viewport" content="width=device-width, initial-scale=1" />\n'
+        '  <title>FOSSRevive — Maturity-Gated F-Droid Repo &amp; Obtainium Setup</title>\n  <style>\n'
         '    :root { --bg:#0d1117; --card:#161b22; --border:#30363d; --text:#e6edf3; --muted:#8b949e; --accent:#2f81f7; --green:#238636; --purple:#7c3aed; }\n'
         '    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }\n'
         '    .wrap { max-width:920px; margin:0 auto; padding:24px 16px 48px; }\n'
@@ -286,8 +261,7 @@ def render_index_html(channels_built: list[dict], fp_spaced: str, obtainium_deep
         '    .grid2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:16px; margin-bottom:18px; }\n'
         '    .grid2 .card { margin-bottom:0; }\n'
         '    .pill { display:inline-block; font-size:0.78rem; font-weight:700; padding:3px 9px; border-radius:999px; margin-bottom:8px; }\n'
-        '    .pill.pub { background:#122d1e; color:#56d364; border:1px solid #238636; }\n'
-        '    .pill.dev { background:#23163a; color:#c4b5fd; border:1px solid #7c3aed; }\n'
+        '    .pill.pub { background:#122d1e; color:#56d364; border:1px solid #238636; } .pill.dev { background:#23163a; color:#c4b5fd; border:1px solid #7c3aed; }\n'
         '    h1 { margin:0 0 6px; font-size:1.7rem; } h2 { margin:0 0 10px; font-size:1.22rem; } .muted { color:var(--muted); }\n'
         '    .cta-row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:12px 0; }\n'
         '    .btn { display:inline-block; background:var(--green); color:#fff; text-decoration:none; font-weight:600; padding:10px 15px; border-radius:10px; }\n'
@@ -295,57 +269,37 @@ def render_index_html(channels_built: list[dict], fp_spaced: str, obtainium_deep
         '    .qr-wrap { display:flex; flex-wrap:wrap; gap:14px; align-items:center; margin-top:12px; }\n'
         '    .qr-wrap img { width:156px; height:156px; background:#fff; padding:6px; border-radius:10px; }\n'
         '    code { background:#0b0f14; border:1px solid var(--border); padding:2px 6px; border-radius:6px; font-size:0.86em; word-break:break-all; }\n'
-        '    table { width:100%; border-collapse:collapse; margin-top:8px; }\n'
-        '    th, td { text-align:left; padding:10px 8px; border-bottom:1px solid var(--border); vertical-align:top; }\n'
+        '    table { width:100%; border-collapse:collapse; margin-top:8px; } th, td { text-align:left; padding:10px 8px; border-bottom:1px solid var(--border); vertical-align:top; }\n'
         '    a { color:#58a6ff; } ol, ul { padding-left:20px; }\n  </style>\n</head>\n<body>\n  <div class="wrap">\n'
-        '    <div class="card" id="top">\n      <h1>FOSSRevive Multi-Channel F-Droid Repository</h1>\n'
-        '      <p class="muted">Offline-first, zero-telemetry open-source Android ecosystem. Add Official, Dev, or both channels in Neo Store / F-Droid / Droid-ify — with up to 5 past releases per app for rollback.</p>\n'
-        '      <div class="cta-row">\n'
-        '        <a class="btn alt" href="#obtainium">Obtainium 1-Tap Setup</a>\n'
-        '        <a class="btn ghost" href="#channels-guide">How to Add &amp; Switch Channels</a>\n'
-        '        <a class="btn ghost" href="https://github.com/fossrevive">GitHub Release Hub</a>\n'
-        '        <a class="btn ghost" href="https://t.me/fossrevive/3">Telegram Releases</a>\n      </div>\n    </div>\n'
-        '    <div class="grid2" id="fdroid">\n'
-        '      <div class="card" id="official-channel">\n'
-        '        <span class="pill pub">CHANNEL 1 · OFFICIAL / PUBLIC</span>\n'
+        '    <div class="card" id="top">\n      <h1>FOSSRevive Maturity-Gated F-Droid Repository</h1>\n'
+        '      <p class="muted">Official (<code>/repo</code>) carries public Beta &amp; General releases only; Dev (<code>/dev/repo</code>) carries dev &amp; pre-release/alpha builds across all 6 apps, with up to 5 past releases per app.</p>\n'
+        '      <div class="cta-row"><a class="btn alt" href="#obtainium">Obtainium 1-Tap Setup</a><a class="btn ghost" href="#channels-guide">How to Add &amp; Switch Channels</a><a class="btn ghost" href="https://github.com/fossrevive">GitHub Release Hub</a><a class="btn ghost" href="https://t.me/fossrevive/3">Telegram Releases</a></div>\n'
+        '    </div>\n    <div class="grid2" id="fdroid">\n'
+        '      <div class="card" id="official-channel">\n        <span class="pill pub">CHANNEL 1 · BETA &amp; GENERAL (/repo)</span>\n'
         f'        <h2>{html.escape(official["repo_name"])} ({len(official["apps"])} Apps)</h2>\n'
-        '        <p class="muted">Recommended for everyday use: Madhumangal Beta + Madhu QR, Madhu STT, Madhu Toggles.</p>\n'
+        '        <p class="muted">Public Beta &amp; General releases only — zero raw dev duplicate entries when Dev Repo is also enabled.</p>\n'
         f'        <div class="cta-row"><a class="btn" href="{html.escape(official["add_uri"], quote=True)}">+ Add Official Repo</a></div>\n'
-        f'        <div class="qr-wrap"><img src="{html.escape(official["qr_filename"], quote=True)}" alt="Official F-Droid QR" /><div>\n'
-        f'          <p><strong>Repo URL:</strong><br><code>{html.escape(official["url"])}</code></p>\n'
-        f'          <p><strong>Fingerprint (SHA-256):</strong><br><code>{fp_spaced}</code></p>\n'
-        '        </div></div>\n      </div>\n'
-        '      <div class="card" id="dev-channel">\n'
-        '        <span class="pill dev">CHANNEL 2 · DEV / ALL-VARIANTS</span>\n'
+        f'        <div class="qr-wrap"><img src="{html.escape(official["qr_filename"], quote=True)}" alt="Official F-Droid QR" /><div><p><strong>Repo URL:</strong><br><code>{html.escape(official["url"])}</code></p><p><strong>Fingerprint (SHA-256):</strong><br><code>{fp_spaced}</code></p></div></div>\n'
+        '      </div>\n      <div class="card" id="dev-channel">\n        <span class="pill dev">CHANNEL 2 · DEV &amp; ALPHA (/dev/repo)</span>\n'
         f'        <h2>{html.escape(dev["repo_name"])} ({len(dev["apps"])} Apps)</h2>\n'
-        '        <p class="muted">Opt-in testers &amp; developers: all 6 apps (adds Madhu Assistant &amp; DB Viewer) + rolling dev builds.</p>\n'
+        '        <p class="muted">Dev &amp; pre-release/alpha builds across all 6 apps (incl. Madhu Assistant &amp; DB Viewer) + past release history.</p>\n'
         f'        <div class="cta-row"><a class="btn dev" href="{html.escape(dev["add_uri"], quote=True)}">+ Add Dev Repo</a></div>\n'
-        f'        <div class="qr-wrap"><img src="{html.escape(dev["qr_filename"], quote=True)}" alt="Dev F-Droid QR" /><div>\n'
-        f'          <p><strong>Repo URL:</strong><br><code>{html.escape(dev["url"])}</code></p>\n'
-        f'          <p><strong>Fingerprint (SHA-256):</strong><br><code>{fp_spaced}</code></p>\n'
-        '        </div></div>\n      </div>\n    </div>\n'
-        '    <div class="card" id="channels-guide">\n      <h2>How to Add Channels, View Past Releases &amp; Switch Builds</h2>\n      <ol>\n'
-        '        <li><strong>Add a Channel (1-Tap or Manual):</strong> Tap <em>+ Add Official Repo</em> or <em>+ Add Dev Repo</em> above (or paste the Repo URL + Fingerprint into <strong>Neo Store / F-Droid / Droid-ify &rarr; Repositories &rarr; +</strong>), then pull down to refresh.</li>\n'
-        '        <li><strong>Enable Both Channels Together:</strong> Adding both <code>/repo</code> and <code>/dev/repo</code> lets Neo Store show channel provenance (<em>Provided by FOSSRevive Official Repo</em> vs. <em>Dev Repo</em>) on the same app screen.</li>\n'
-        '        <li><strong>Past Releases &amp; Rollback:</strong> Open any app &rarr; scroll to <strong>Releases</strong> to see up to 5 past indexed versions and install or roll back cleanly.</li>\n'
-        '        <li><strong>One-Time Upgrade Note (v0.1.0-dev.1 &rarr; v0.1.0-dev.2+):</strong> The initial <code>v0.1.0-dev.1</code> build of Madhu QR / Assistant used a temporary debug cert. Uninstall <code>dev.1</code> once before installing persistent-signed <code>0.1.0-dev.2</code>; all future updates upgrade in-place.</li>\n'
-        '      </ol>\n    </div>\n'
-        '    <div class="card" id="obtainium">\n      <h2>Obtainium — 1-Tap Setup &amp; JSON Download</h2>\n'
-        '      <div class="cta-row">\n'
-        f'        <a class="btn alt" href="{html.escape(obtainium_deep_uri, quote=True)}">+ Open in Obtainium (All 6 Apps)</a>\n'
-        '        <a class="btn ghost" href="fossrevive-obtainium.json" download="fossrevive-obtainium.json">Download fossrevive-obtainium.json</a>\n'
-        '        <a class="btn ghost" href="https://github.com/ImranR98/Obtainium/releases">Get Obtainium</a>\n      </div>\n'
-        '      <ol><li><strong>Fastest (Obtainium installed):</strong> Tap <em>+ Open in Obtainium (All 6 Apps)</em> and confirm import.</li>\n'
-        '      <li><strong>Manual JSON Import:</strong> Tap <em>Download fossrevive-obtainium.json</em>, then open <strong>Obtainium</strong> &rarr; <em>Import/Export</em> &rarr; <em>Obtainium Import</em> and pick the downloaded file.</li></ol>\n'
+        f'        <div class="qr-wrap"><img src="{html.escape(dev["qr_filename"], quote=True)}" alt="Dev F-Droid QR" /><div><p><strong>Repo URL:</strong><br><code>{html.escape(dev["url"])}</code></p><p><strong>Fingerprint (SHA-256):</strong><br><code>{fp_spaced}</code></p></div></div>\n'
+        '      </div>\n    </div>\n'
+        '    <div class="card" id="channels-guide">\n      <h2>How to Add Channels, View Past Releases &amp; Switch Builds</h2>\n'
+        '      <ol><li><strong>Add a Channel (1-Tap or Manual):</strong> Tap <em>+ Add Official Repo</em> (<code>/repo</code>) or <em>+ Add Dev Repo</em> (<code>/dev/repo</code>) above (or paste Repo URL + Fingerprint into <strong>Neo Store / F-Droid / Droid-ify &rarr; Repositories &rarr; +</strong>), then pull down to refresh.</li>\n'
+        '      <li><strong>Maturity Separation Without Dev Duplicates:</strong> <code>/repo</code> serves Beta &amp; General releases only, while <code>/dev/repo</code> serves <code>dev</code> &amp; pre-release/alpha builds — enabling both together adds dev/all-variant builds without duplicating <code>0.1.x-dev</code> rows.</li>\n'
+        '      <li><strong>Past Releases &amp; Rollback:</strong> Open any app &rarr; scroll to <strong>Releases</strong> to see up to 5 past indexed versions and install or roll back cleanly.</li>\n'
+        '      <li><strong>One-Time Upgrade Note (v0.1.0-dev.1 &rarr; v0.1.0-dev.2+):</strong> The initial <code>v0.1.0-dev.1</code> build of Madhu QR / Assistant used a temporary debug cert. Uninstall <code>dev.1</code> once before installing persistent-signed <code>0.1.0-dev.2</code>; all future updates upgrade in-place.</li></ol>\n'
+        '    </div>\n    <div class="card" id="obtainium">\n      <h2>Obtainium — 1-Tap Setup &amp; JSON Download</h2>\n'
+        f'      <div class="cta-row"><a class="btn alt" href="{html.escape(obtainium_deep_uri, quote=True)}">+ Open in Obtainium (All 6 Apps)</a><a class="btn ghost" href="fossrevive-obtainium.json" download="fossrevive-obtainium.json">Download fossrevive-obtainium.json</a><a class="btn ghost" href="https://github.com/ImranR98/Obtainium/releases">Get Obtainium</a></div>\n'
+        '      <ol><li><strong>Fastest (Obtainium installed):</strong> Tap <em>+ Open in Obtainium (All 6 Apps)</em> and confirm import.</li><li><strong>Manual JSON Import:</strong> Tap <em>Download fossrevive-obtainium.json</em>, then open <strong>Obtainium</strong> &rarr; <em>Import/Export</em> &rarr; <em>Obtainium Import</em> and pick the downloaded file.</li></ol>\n'
         '    </div>\n    <div class="card" id="apps">\n'
-        f'      <h2>Indexed Apps &amp; Channels ({len(all_apps)} Packages)</h2>\n'
-        '      <table><thead><tr><th>App</th><th>Package ID</th><th>Channels &amp; Versions</th><th>Releases</th></tr></thead>\n'
-        f'      <tbody>{"".join(rows_html)}</tbody></table>\n    </div>\n'
-        '    <div class="card" id="tracks"><h2>Release Tracks &amp; ABI Guide</h2><ul>\n'
-        '      <li><strong>Stable (<code>v1.0+</code>):</strong> Go-to for all general users (upcoming, not yet released).</li>\n'
-        '      <li><strong>Beta (<code>v0.2.x-beta</code>):</strong> Early release for testers &mdash; more stable than Dev, not for all users.</li>\n'
-        '      <li><strong>Dev (<code>v0.1.x-dev</code>):</strong> Rolling development snapshots for companion apps.</li>\n'
+        f'      <h2>Indexed Apps &amp; Channels ({len(all_apps)} Packages)</h2><table><thead><tr><th>App</th><th>Package ID</th><th>Channels &amp; Versions</th><th>Releases</th></tr></thead><tbody>{"".join(rows_html)}</tbody></table>\n'
+        '    </div>\n    <div class="card" id="tracks"><h2>Release Tracks &amp; ABI Guide</h2><ul>\n'
+        '      <li><strong>General / Stable (<code>v1.0+</code>):</strong> Go-to for all general users (<code>/repo</code>, upcoming).</li>\n'
+        '      <li><strong>Beta (<code>v0.2.x-beta</code>):</strong> Early public testing release — more stable than Dev/Alpha (<code>/repo</code> &amp; <code>/dev/repo</code>).</li>\n'
+        '      <li><strong>Dev / Alpha (<code>v0.1.x-dev</code> &amp; pre-releases):</strong> Rolling development &amp; early builds (<code>/dev/repo</code>).</li>\n'
         '      <li><strong>ABI Tip:</strong> F-Droid &amp; Obtainium select the right ABI automatically (<code>arm64-v8a</code> for 95%+ of phones).</li>\n'
-        '    </ul><p><strong>Feedback:</strong> <a href="mailto:fossrevive@proton.me">fossrevive@proton.me</a></p></div>\n'
-        '  </div>\n</body>\n</html>\n'
+        '    </ul><p><strong>Feedback:</strong> <a href="mailto:fossrevive@proton.me">fossrevive@proton.me</a></p></div>\n  </div>\n</body>\n</html>\n'
     )
