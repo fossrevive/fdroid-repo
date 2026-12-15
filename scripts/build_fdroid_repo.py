@@ -1,4 +1,4 @@
-"""Build signed dual-channel (/repo & /dev-repo) FOSSRevive F-Droid repos with multi-version history."""
+"""Build signed dual-channel (/repo & /dev/repo) FOSSRevive F-Droid repos with multi-version history."""
 from __future__ import annotations
 
 import base64
@@ -17,6 +17,7 @@ import fdroid_catalog as cat
 
 STABLE_SEMVER_RE = re.compile(r"^v([1-9]\d*)\.\d+\.\d+$")
 EPHEMERAL_DEV_RE = re.compile(r"^dev-\d{8}-\d{4}$", re.IGNORECASE)
+CANONICAL_PKG_PREFIX = "io.github.fossrevive."
 
 
 def _dump_yaml(obj: dict) -> str:
@@ -153,6 +154,9 @@ def build_channel(
 ) -> dict:
     """Build a single signed F-Droid repo channel directory and return summary metadata."""
     ch_id = ch["id"]
+    if not str(ch["url"]).rstrip("/").endswith("/repo"):
+        raise ValueError(f"[{ch_id}] fdroidserver requires repo_url to end with /repo: got {ch['url']!r}")
+
     work_dir = runner_tmp / f"fdroid_{ch_id}"
     if work_dir.exists():
         shutil.rmtree(work_dir)
@@ -195,6 +199,10 @@ def build_channel(
                         safe_cache.write_bytes(dl.read())
 
                 pkg_id, vcode, aapt_icons = inspect_apk_info(safe_cache, app["fallback_pkg"])
+                if not pkg_id.startswith(CANONICAL_PKG_PREFIX):
+                    print(f"[{ch_id}] SKIP_LEGACY_PKG[{slug}@{tag}]: {aname} pkg={pkg_id}", flush=True)
+                    continue
+
                 prev_vcodes = seen_pkg_vcodes.setdefault(pkg_id, set())
                 if vcode > 0 and vcode in prev_vcodes and vcode not in rel_vcodes_added.get(pkg_id, set()):
                     print(f"[{ch_id}] SKIP_DUP_VCODE[{slug}@{tag}]: {aname} pkg={pkg_id} vcode={vcode}", flush=True)
@@ -229,7 +237,7 @@ def build_channel(
                 print(f"[{ch_id}] STAGED[{slug}@{tag}]: {dest_name} ({dest.stat().st_size} B, vcode={vcode})", flush=True)
 
     if not pkg_records:
-        raise RuntimeError(f"[{ch_id}] Zero APKs staged")
+        raise RuntimeError(f"[{ch_id}] Zero canonical APKs staged")
 
     cat.make_badge_icon_png(ch["badge_text"], ch["badge_color"], work_dir / "fdroid-icon.png")
 
@@ -297,9 +305,7 @@ def main() -> int:
 
     kt_out = subprocess.check_output(
         ["keytool", "-list", "-v", "-keystore", str(ks_path), "-storepass", ks_pass, "-alias", ks_alias],
-        text=True,
-        encoding="utf-8",
-        errors="replace",
+        text=True, encoding="utf-8", errors="replace",
     )
     m_fp = re.search(r"SHA256:\s*([0-9A-Fa-f:]+)", kt_out)
     if not m_fp:
@@ -322,17 +328,18 @@ def main() -> int:
 
     channels_built: list[dict] = []
     for ch in cat.CHANNELS_CFG:
-        built = build_channel(
-            ch,
-            rels_cache=rels_cache,
-            apk_cache_dir=apk_cache_dir,
-            runner_tmp=runner_tmp,
-            ks_path=ks_path,
-            ks_pass=ks_pass,
-            ks_alias=ks_alias,
-            fp_hex=fp_hex,
+        channels_built.append(
+            build_channel(
+                ch,
+                rels_cache=rels_cache,
+                apk_cache_dir=apk_cache_dir,
+                runner_tmp=runner_tmp,
+                ks_path=ks_path,
+                ks_pass=ks_pass,
+                ks_alias=ks_alias,
+                fp_hex=fp_hex,
+            )
         )
-        channels_built.append(built)
 
     obtainium_raw, obtainium_deep_uri = fetch_obtainium_pack()
     index_html = cat.render_index_html(channels_built, fp_spaced, obtainium_deep_uri)
@@ -348,7 +355,9 @@ def main() -> int:
     info_channels = {}
     for ch in channels_built:
         shutil.copy2(ch["qr_path"], pub_dir / ch["qr_filename"])
-        shutil.copytree(ch["repo_dir"], pub_dir / ch["subdir"])
+        target_sub = pub_dir / ch["subdir"]
+        target_sub.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copytree(ch["repo_dir"], target_sub)
         info_channels[ch["id"]] = {
             "repo_name": ch["repo_name"],
             "repo_url": ch["url"],
