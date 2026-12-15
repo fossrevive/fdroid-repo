@@ -44,6 +44,7 @@ CHANNELS_CFG = [
         "qr_filename": "fdroid-dev-qr.png",
         "include_ephemeral": True,
         "require_mature_track": False,
+        "exclude_mature_track": True,
         "max_releases_per_app": 5,
         "app_slugs": [
             "fossrevive/madhumangal",
@@ -240,11 +241,20 @@ def write_app_metadata(meta_dir: pathlib.Path, pkg_id: str, app: dict, apk_path:
 def render_index_html(channels_built: list[dict], fp_spaced: str, obtainium_deep_uri: str) -> str:
     official = next((c for c in channels_built if c["id"] == "official"), channels_built[0])
     dev = next((c for c in channels_built if c["id"] == "dev"), official)
-    all_apps = dev["apps"]
+    seen_pkgs = set()
+    all_apps = []
+    for _a in list(official["apps"]) + list(dev["apps"]):
+        if _a["pkg_id"] not in seen_pkgs:
+            seen_pkgs.add(_a["pkg_id"])
+            all_apps.append(_a)
     official_pkgs = {a["pkg_id"] for a in official["apps"]}
     rows_html = []
     for d in all_apps:
-        ch_badge = "Official (/repo) + Dev (/dev/repo)" if d["pkg_id"] in official_pkgs else "Dev Channel Only (/dev/repo)"
+        dev_pkgs = {a["pkg_id"] for a in dev["apps"]}
+        ch_badge = (
+            "Official (/repo) + Dev (/dev/repo)" if (d["pkg_id"] in official_pkgs and d["pkg_id"] in dev_pkgs)
+            else ("Official Channel Only (/repo)" if d["pkg_id"] in official_pkgs else "Dev Channel Only (/dev/repo)")
+        )
         tags_disp = ", ".join(f"<code>{html.escape(t)}</code>" for t in d.get("tags", [d["tag"]]))
         rows_html.append(
             f"<tr><td><strong>{html.escape(d['name'])}</strong><br><small>{html.escape(d['summary'])}</small></td>"
