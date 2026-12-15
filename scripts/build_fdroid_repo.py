@@ -19,6 +19,18 @@ STABLE_SEMVER_RE = re.compile(r"^v([1-9]\d*)\.\d+\.\d+$")
 EPHEMERAL_DEV_RE = re.compile(r"^dev-\d{8}-\d{4}$", re.IGNORECASE)
 
 
+def _dump_yaml(obj: dict) -> str:
+    try:
+        import yaml
+        return yaml.safe_dump(obj, sort_keys=False, allow_unicode=True)
+    except Exception:
+        lines: list[str] = []
+        for k, v in obj.items():
+            s = str(v).replace("\\", "\\\\").replace('"', '\\"')
+            lines.append(f'{k}: "{s}"')
+        return "\n".join(lines) + "\n"
+
+
 def gh_get_json(url: str, token: str) -> object:
     headers = {"Accept": "application/vnd.github+json", "User-Agent": "fossrevive-fdroid-builder"}
     if token:
@@ -57,7 +69,6 @@ def select_releases(
             return 2
         return 3
 
-    # Preserve GitHub newest-first order within each priority tier so history stays chronological
     ordered = sorted(valid, key=_rank)
     return ordered[: max(1, int(max_releases))]
 
@@ -150,7 +161,6 @@ def build_channel(
     repo_dir.mkdir(parents=True)
     meta_dir.mkdir(parents=True)
 
-    # Track per-package state so multi-version & distinct .beta/.dev packages get exact metadata
     pkg_records: dict[str, dict] = {}
     seen_pkg_vcodes: dict[str, set[int]] = {}
     seen_filenames: set[str] = set()
@@ -186,7 +196,6 @@ def build_channel(
 
                 pkg_id, vcode, aapt_icons = inspect_apk_info(safe_cache, app["fallback_pkg"])
                 prev_vcodes = seen_pkg_vcodes.setdefault(pkg_id, set())
-                # Skip if a newer release already provided this exact versionCode (allow multi-ABI within same release)
                 if vcode > 0 and vcode in prev_vcodes and vcode not in rel_vcodes_added.get(pkg_id, set()):
                     print(f"[{ch_id}] SKIP_DUP_VCODE[{slug}@{tag}]: {aname} pkg={pkg_id} vcode={vcode}", flush=True)
                     continue
@@ -222,21 +231,22 @@ def build_channel(
     if not pkg_records:
         raise RuntimeError(f"[{ch_id}] Zero APKs staged")
 
-    # Save repo icon OUTSIDE repo/ so fdroid update never indexes it as a phantom app!
     cat.make_badge_icon_png(ch["badge_text"], ch["badge_color"], work_dir / "fdroid-icon.png")
 
     cfg_file = work_dir / "config.yml"
     cfg_file.write_text(
-        f"repo_url: {ch['url']}\n"
-        f"repo_name: {ch['repo_name']}\n"
-        f"repo_description: {ch['repo_description']}\n"
-        "repo_icon: fdroid-icon.png\n"
-        "archive_older: 0\n"
-        f"keystore: {ks_path}\n"
-        f"repo_keyalias: {ks_alias}\n"
-        f"keystorepass: {ks_pass}\n"
-        f"keypass: {ks_pass}\n"
-        "keydname: CN=FOSSRevive, OU=Android, O=FOSSRevive, C=IN\n",
+        _dump_yaml({
+            "repo_url": ch["url"],
+            "repo_name": ch["repo_name"],
+            "repo_description": ch["repo_description"],
+            "repo_icon": "fdroid-icon.png",
+            "archive_older": 0,
+            "keystore": str(ks_path),
+            "repo_keyalias": ks_alias,
+            "keystorepass": ks_pass,
+            "keypass": ks_pass,
+            "keydname": "CN=FOSSRevive, OU=Android, O=FOSSRevive, C=IN",
+        }),
         encoding="utf-8",
     )
     os.chmod(cfg_file, 0o600)
@@ -299,7 +309,6 @@ def main() -> int:
     fp_spaced = " ".join(fp_hex[i : i + 4] for i in range(0, len(fp_hex), 4))
     print(f"FDROID_REPO_FINGERPRINT={fp_hex}", flush=True)
 
-    # Fetch release metadata once per repo across all channels
     rels_cache: dict[str, list[dict]] = {}
     for app in cat.APPS_CFG:
         slug = app["slug"]
