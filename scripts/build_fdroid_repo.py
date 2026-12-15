@@ -146,7 +146,7 @@ def build_channel(ch: dict, *, rels_cache: dict[str, list[dict]], apk_cache_dir:
                 pkg_id, vcode, aapt_icons = inspect_apk_info(safe_cache, app["fallback_pkg"])
                 is_dbg, dbg_reason = is_debug_signed_apk(safe_cache)
                 if is_dbg:
-                    print(f"[{ch['id']}] SKIP_DEBUG_APK[{slug}@{tag}]: {safe_cache.name} ({dbg_reason})", flush=True)
+                    print(f"SKIP_DEBUG_APK: {safe_cache.name} ({dbg_reason})", flush=True)
                     continue
                 if not pkg_id.startswith(CANONICAL_PKG_PREFIX):
                     continue
