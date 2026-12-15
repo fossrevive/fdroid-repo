@@ -9,8 +9,8 @@ import zipfile
 
 BASE_PAGES_URL = "https://fossrevive.github.io/fdroid-repo"
 OFFICIAL_REPO_URL = f"{BASE_PAGES_URL}/repo"
-DEV_REPO_URL = f"{BASE_PAGES_URL}/dev-repo"
-REPO_URL = OFFICIAL_REPO_URL  # Backward-compatible alias
+DEV_REPO_URL = f"{BASE_PAGES_URL}/dev/repo"  # fdroidserver requires repo_url to end with /repo
+REPO_URL = OFFICIAL_REPO_URL
 OBTAINIUM_RAW_URL = "https://raw.githubusercontent.com/fossrevive/.github/main/fossrevive-obtainium.json"
 
 CHANNELS_CFG = [
@@ -34,7 +34,7 @@ CHANNELS_CFG = [
     },
     {
         "id": "dev",
-        "subdir": "dev-repo",
+        "subdir": "dev/repo",
         "url": DEV_REPO_URL,
         "repo_name": "FOSSRevive Dev & All-Variants Repo",
         "repo_description": "Opt-in developer channel: all 6 FOSSRevive apps (including Madhu Assistant & DB Viewer) plus rolling dev builds and release history.",
@@ -326,7 +326,7 @@ def render_index_html(channels_built: list[dict], fp_spaced: str, obtainium_deep
         '        </div></div>\n      </div>\n    </div>\n'
         '    <div class="card" id="channels-guide">\n      <h2>How to Add Channels, View Past Releases &amp; Switch Builds</h2>\n      <ol>\n'
         '        <li><strong>Add a Channel (1-Tap or Manual):</strong> Tap <em>+ Add Official Repo</em> or <em>+ Add Dev Repo</em> above (or paste the Repo URL + Fingerprint into <strong>Neo Store / F-Droid / Droid-ify &rarr; Repositories &rarr; +</strong>), then pull down to refresh.</li>\n'
-        '        <li><strong>Enable Both Channels Together:</strong> Adding both <code>/repo</code> and <code>/dev-repo</code> lets Neo Store show channel provenance (<em>Provided by FOSSRevive Official Repo</em> vs. <em>Dev Repo</em>) on the same app screen.</li>\n'
+        '        <li><strong>Enable Both Channels Together:</strong> Adding both <code>/repo</code> and <code>/dev/repo</code> lets Neo Store show channel provenance (<em>Provided by FOSSRevive Official Repo</em> vs. <em>Dev Repo</em>) on the same app screen.</li>\n'
         '        <li><strong>Past Releases &amp; Rollback:</strong> Open any app &rarr; scroll to <strong>Releases</strong> to see up to 5 past indexed versions and install or roll back cleanly.</li>\n'
         '        <li><strong>One-Time Upgrade Note (v0.1.0-dev.1 &rarr; v0.1.0-dev.2+):</strong> The initial <code>v0.1.0-dev.1</code> build of Madhu QR / Assistant used a temporary debug cert. Uninstall <code>dev.1</code> once before installing persistent-signed <code>0.1.0-dev.2</code>; all future updates upgrade in-place.</li>\n'
         '      </ol>\n    </div>\n'
