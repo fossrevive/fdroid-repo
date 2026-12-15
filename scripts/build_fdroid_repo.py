@@ -102,18 +102,18 @@ def is_debug_signed_apk(apk_path: pathlib.Path) -> tuple[bool, str]:
 def verify_index_v2(index_path: pathlib.Path, expected_pkgs: set[str], channel_id: str) -> dict[str, int]:
     pkgs = (json.loads(index_path.read_text(encoding="utf-8")) or {}).get("packages") or {}
     found_keys = set(pkgs.keys())
-    print(f"[{channel_id}] INDEX_V2_PACKAGES_COUNT={len(pkgs)} KEYS={sorted(found_keys)}", flush=True)
+    print(f"[{ch['id']}] INDEX_V2_PACKAGES_COUNT={len(pkgs)} KEYS={sorted(found_keys)}", flush=True)
     if found_keys != expected_pkgs:
-        raise RuntimeError(f"[{channel_id}] Package mismatch: expected={sorted(expected_pkgs)} found={sorted(found_keys)}")
+        raise RuntimeError(f"[{ch['id']}] Package mismatch: expected={sorted(expected_pkgs)} found={sorted(found_keys)}")
     ver_counts: dict[str, int] = {}
     for pid, entry in sorted(pkgs.items()):
         md, vers = entry.get("metadata") or {}, entry.get("versions") or {}
         v_sum = sorted({(int((v.get("manifest") or {}).get("versionCode") or 0), str((v.get("manifest") or {}).get("versionName") or "")) for v in vers.values()}, reverse=True)
         ver_counts[pid] = len(v_sum)
         ok = bool(md.get("icon") and md.get("categories") and md.get("description") and md.get("summary")) and len(vers) > 0
-        print(f"[{channel_id}] APP[{pid}]: versions={v_sum} apks={len(vers)} meta_ok={ok}", flush=True)
+        print(f"[{ch['id']}] APP[{pid}]: versions={v_sum} apks={len(vers)} meta_ok={ok}", flush=True)
         if not ok:
-            raise RuntimeError(f"[{channel_id}] Incomplete metadata/versions for {pid}")
+            raise RuntimeError(f"[{ch['id']}] Incomplete metadata/versions for {pid}")
     return ver_counts
 
 
@@ -146,7 +146,7 @@ def build_channel(ch: dict, *, rels_cache: dict[str, list[dict]], apk_cache_dir:
                 pkg_id, vcode, aapt_icons = inspect_apk_info(safe_cache, app["fallback_pkg"])
                 is_dbg, dbg_reason = is_debug_signed_apk(safe_cache)
                 if is_dbg:
-                    print(f"[{channel_id}] SKIP_DEBUG_APK[{slug}@{tag}]: {safe_cache.name} ({dbg_reason})", flush=True)
+                    print(f"[{ch['id']}] SKIP_DEBUG_APK[{slug}@{tag}]: {safe_cache.name} ({dbg_reason})", flush=True)
                     continue
                 if not pkg_id.startswith(CANONICAL_PKG_PREFIX):
                     continue
