@@ -37,10 +37,12 @@ def is_mature_release(rel: dict) -> bool:
     return bool(rel.get("prerelease") is False and STABLE_SEMVER_RE.match(tag))
 
 
-def select_releases(rels: list[dict], *, prefer_beta: bool, include_ephemeral: bool, require_mature_track: bool = False, max_releases: int = 5) -> list[dict]:
+def select_releases(rels: list[dict], *, prefer_beta: bool, include_ephemeral: bool, require_mature_track: bool = False, exclude_mature_track: bool = False, max_releases: int = 5) -> list[dict]:
     valid = [r for r in rels if not r.get("draft") and any(str(a.get("name", "")).endswith(".apk") for a in (r.get("assets") or []))]
     if require_mature_track:
         valid = [r for r in valid if is_mature_release(r)]
+    if exclude_mature_track:
+        valid = [r for r in valid if not is_mature_release(r)]
     elif not include_ephemeral:
         valid = [r for r in valid if not EPHEMERAL_DEV_RE.match(str(r.get("tag_name") or ""))]
     if not valid:
@@ -80,6 +82,23 @@ def fetch_obtainium_pack() -> tuple[str, str]:
     return '{"apps":[]}\n', "obtainium://add/https://github.com/fossrevive/madhumangal"
 
 
+
+def is_debug_signed_apk(apk_path: pathlib.Path) -> tuple[bool, str]:
+    """Return (True, reason) if APK is debuggable or signed with CN=Android Debug."""
+    try:
+        bad = subprocess.check_output(["aapt", "dump", "badging", str(apk_path)], text=True, encoding="utf-8", errors="replace")
+        if "application-debuggable" in bad:
+            return True, "debuggable"
+    except Exception:
+        pass
+    try:
+        sig = subprocess.check_output(["apksigner", "verify", "--print-certs", str(apk_path)], text=True, encoding="utf-8", errors="replace", stderr=subprocess.STDOUT)
+        if "CN=Android Debug" in sig:
+            return True, "CN=Android Debug"
+    except Exception:
+        pass
+    return False, ""
+
 def verify_index_v2(index_path: pathlib.Path, expected_pkgs: set[str], channel_id: str) -> dict[str, int]:
     pkgs = (json.loads(index_path.read_text(encoding="utf-8")) or {}).get("packages") or {}
     found_keys = set(pkgs.keys())
@@ -114,7 +133,7 @@ def build_channel(ch: dict, *, rels_cache: dict[str, list[dict]], apk_cache_dir:
 
     for slug in ch["app_slugs"]:
         app = cat.APPS_BY_SLUG[slug]
-        chosen = select_releases(rels_cache.get(slug) or [], prefer_beta=bool(app["prefer_beta"]), include_ephemeral=bool(ch["include_ephemeral"]), require_mature_track=bool(ch.get("require_mature_track", False)), max_releases=int(ch["max_releases_per_app"]))
+        chosen = select_releases(rels_cache.get(slug) or [], prefer_beta=bool(app["prefer_beta"]), include_ephemeral=bool(ch["include_ephemeral"]), require_mature_track=bool(ch.get("require_mature_track", False)), exclude_mature_track=bool(ch.get("exclude_mature_track", False)), max_releases=int(ch["max_releases_per_app"]))
         for rel in chosen:
             tag = str(rel.get("tag_name") or app["fallback_tag"])
             rel_vcodes: dict[str, set[int]] = {}
@@ -125,6 +144,10 @@ def build_channel(ch: dict, *, rels_cache: dict[str, list[dict]], apk_cache_dir:
                     with urllib.request.urlopen(urllib.request.Request(str(a["browser_download_url"]), headers={"User-Agent": "fossrevive-fdroid-builder"}), timeout=180) as dl:
                         safe_cache.write_bytes(dl.read())
                 pkg_id, vcode, aapt_icons = inspect_apk_info(safe_cache, app["fallback_pkg"])
+                is_dbg, dbg_reason = is_debug_signed_apk(safe_cache)
+                if is_dbg:
+                    print(f"[{channel_id}] SKIP_DEBUG_APK[{slug}@{tag}]: {safe_cache.name} ({dbg_reason})", flush=True)
+                    continue
                 if not pkg_id.startswith(CANONICAL_PKG_PREFIX):
                     continue
                 prev_vc = seen_pkg_vcodes.setdefault(pkg_id, set())
