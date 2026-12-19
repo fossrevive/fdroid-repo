@@ -5,6 +5,7 @@ import html
 import io
 import os
 import pathlib
+import re
 import zipfile
 
 BASE_PAGES_URL = "https://fossrevive.github.io/fdroid-repo"
@@ -12,6 +13,12 @@ OFFICIAL_REPO_URL = f"{BASE_PAGES_URL}/repo"
 DEV_REPO_URL = f"{BASE_PAGES_URL}/dev/repo"
 REPO_URL = OFFICIAL_REPO_URL
 OBTAINIUM_RAW_URL = "https://raw.githubusercontent.com/fossrevive/.github/main/fossrevive-obtainium.json"
+NIGHTLY_TAG_RE = re.compile(r"^nightly-", re.IGNORECASE)
+
+
+def is_nightly_tag(tag: str) -> bool:
+    """Return True for Obtainium-only nightly-* tags that must never enter F-Droid repos."""
+    return bool(NIGHTLY_TAG_RE.match(str(tag or "").strip()))
 
 CHANNELS_CFG = [
     {
@@ -24,6 +31,7 @@ CHANNELS_CFG = [
         "badge_color": (28, 126, 214),
         "qr_filename": "fdroid-qr.png",
         "include_ephemeral": False,
+        "exclude_nightly": True,
         "require_mature_track": True,
         "max_releases_per_app": 5,
         "app_slugs": [
@@ -43,6 +51,7 @@ CHANNELS_CFG = [
         "badge_color": (124, 58, 237),
         "qr_filename": "fdroid-dev-qr.png",
         "include_ephemeral": True,
+        "exclude_nightly": True,
         "require_mature_track": False,
         "exclude_mature_track": True,
         "max_releases_per_app": 5,

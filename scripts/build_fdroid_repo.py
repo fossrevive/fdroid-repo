@@ -29,7 +29,9 @@ def gh_get_json(url: str, token: str) -> object:
 
 def is_mature_release(rel: dict) -> bool:
     """True only for public General (v1.0+ non-prerelease) or Beta (-beta tag) releases."""
-    tag = str(rel.get("tag_name") or "")
+    tag = str(rel.get("tag_name") or "").strip()
+    if cat.is_nightly_tag(tag):
+        return False
     if EPHEMERAL_DEV_RE.match(tag):
         return False
     if "-beta" in tag.lower():
@@ -38,7 +40,12 @@ def is_mature_release(rel: dict) -> bool:
 
 
 def select_releases(rels: list[dict], *, prefer_beta: bool, include_ephemeral: bool, require_mature_track: bool = False, exclude_mature_track: bool = False, max_releases: int = 5) -> list[dict]:
-    valid = [r for r in rels if not r.get("draft") and any(str(a.get("name", "")).endswith(".apk") for a in (r.get("assets") or []))]
+    valid = [
+        r for r in rels
+        if not r.get("draft")
+        and not cat.is_nightly_tag(str(r.get("tag_name") or ""))
+        and any(str(a.get("name", "")).endswith(".apk") for a in (r.get("assets") or []))
+    ]
     if require_mature_track:
         valid = [r for r in valid if is_mature_release(r)]
     if exclude_mature_track:
@@ -136,6 +143,9 @@ def build_channel(ch: dict, *, rels_cache: dict[str, list[dict]], apk_cache_dir:
         chosen = select_releases(rels_cache.get(slug) or [], prefer_beta=bool(app["prefer_beta"]), include_ephemeral=bool(ch["include_ephemeral"]), require_mature_track=bool(ch.get("require_mature_track", False)), exclude_mature_track=bool(ch.get("exclude_mature_track", False)), max_releases=int(ch["max_releases_per_app"]))
         for rel in chosen:
             tag = str(rel.get("tag_name") or app["fallback_tag"])
+            if cat.is_nightly_tag(tag):
+                print(f"SKIP_NIGHTLY_TAG[{ch_id}]: {slug} {tag}", flush=True)
+                continue
             rel_vcodes: dict[str, set[int]] = {}
             for a in [x for x in (rel.get("assets") or []) if str(x.get("name", "")).endswith(".apk")]:
                 aname = str(a["name"])
