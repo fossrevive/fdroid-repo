@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="utf-8"?>
+<fdroid>
+	<repo icon="fdroid-icon.png" name="FOSSRevive Dev &amp; All-Variants Repo" pubkey="3082053a30820322a003020102021427251deae887b2ab7a3bea05da442cf2a1c50df6300d06092a864886f70d01010b050030563120301e06035504030c17464f535352657669766520462d44726f6964205265706f3110300e060355040b0c07416e64726f696431133011060355040a0c0a464f5353526576697665310b300906035504061302494e3020170d3236313231323139303633395a180f32303531313230373139303633395a30563120301e06035504030c17464f535352657669766520462d44726f6964205265706f3110300e060355040b0c07416e64726f696431133011060355040a0c0a464f5353526576697665310b300906035504061302494e30820222300d06092a864886f70d01010105000382020f003082020a02820201008689318abe718aa00667663120494c5f26f23ec6c9fcadf151a08c76fb820117bfdee31f8cfe789b44a1e87c4fab971a911bbedf0e1e0f908caebb4d05e2b7c81ed958376ff4aa68d79f644da4fd60600cc237c6a61171ce7fce4837cb93875152f7b41a12494a4c39542299e2f8179c1dd6920db1d8dda008f56209d4480321257ffe0cc5830ac81e150fb501cb3028185a7955180653d39b90a1d4957249c8464c210014d7ab7156fc2d663925be5f2ab92f3eb678b13fb9ce8c0dda32165c5f0c936f9f6366026675bf26c03c4f1c6ed1a42b81e22cb860973be62b5157c7dd922aaee4fd4fae44c99ea35418fb8e5dffaef0e0d7b92837243bc5b9c152e5329eb798dd47c8ed03649885ef830049786349c431090a9a4c59aacceebda611f9d6c64007355aab74ccfd4fbedeb93f7d91d163057b1371a934dce2774b95186583404b06dda9235c28183dd3afc53682f1fe62d94e94ae5126274fdab834244eb763e3b7948ad36974ba51d66608bc2dcbb9c104d3ae36d31a1075a13a6544b6d7d3c005e791e876549fce280a34f391f9eeb99d4943df22fd20c54293ef30064578ebdf6ef324468418db8e55af9b94d453bdf92c66e82fe1e1ef2080a99fdf4322ba28ad3b5775c861fbe87f841c619b10e05d394a18dbf0653c594d4f27ec2cd1f8a7a18de5bfd3ff158d7669d16ab2576a0445ddcb78b3cad211bf1e830203010001300d06092a864886f70d01010b050003820201002b6603f159ed61cf0ce5ffcd8e9bb08aa4dd0b73dc1b914a3ec150fcd58d2c47aede28127a958030d0c51dde0b81f94797d9d6beb598feb8f342fae0be2bc23efdd46a4274b606c4e5773c4b3ad96b4199c04705d0bc2cbda1505da67ed672a4059933f4f2ecf298e735b23a26d56bc38f2a8219ded813b0f939975b05a9168aefd2b537eb2678abd69fb6832ef53b2941fddee64412f9e242a54fd5c60afc7deb9f1f3888bee7e8620fcfeff747ec7593e1c797c8707c654e1ecb3266a748886eb442d9150d202857eb99ace3390a4bc05e3342a13faca76a490e5b15b42fd97260db21afa4fc73533e3273d5a02db0d164cd10bbad68229c7764dba1618d4d9db4787471a4dd3f4cd14d9842fe9e8a7500dbde1e781befab94c8e8908db609d8c253b527d774b5c2231e532c9a6deaea0f43275a6e9470547281148caebc6e5964f5406d85629dff28f1cbf0e6c4978d4b0966d3b47f454b53439d0c775fd62d27f95849a9cc10f187a2552f41c600095912dd0b455f09368ae02282cdb21f2da801fc6aa4e9ed8bc67a06297048067e4374c43dbd5d2391c6f815666540433f37d3a43e537635a3c6245b74f0e6d9dc4ea817dbd57f9018085460b4265d5163279abd64d995d8a971e9049c906296e9a1f3149891dbb3b69e37d07209a70fde5a163f2674f65ec2eda64f4058c53776cbb5db3c16839d8efe0c34b975c5d5" timestamp="1797670779" url="https://fossrevive.github.io/fdroid-repo/dev/repo" version="20002">
+		<description>Dev &amp; pre-release/alpha builds across all 6 FOSSRevive apps (including Madhu Assistant &amp; DB Viewer).</description>
+	</repo>
+	<application id="io.github.fossrevive.assistant.dev">
+		<id>io.github.fossrevive.assistant.dev</id>
+		<added>2026-12-19</added>
+		<lastupdated>2026-12-19</lastupdated>
+		<name>Madhu Assistant</name>
+		<summary>Material 3 modular multi-assistant &amp; plugin hub (zero Internet).</summary>
+		<desc>Madhu Assistant is a zero-INTERNET plugin-host assistant shell that routes voice, screen context, and external assistant slots via Madhu Contract.
+
+Highlights:
+- 3-tab Material 3 Command Hub, redesigned bottom VoiceInteraction overlay, voice capture routing, and slot priority reorder.
+- Strict CallerAuthSpec IPC allowlisting and Android 11+ discovery across FOSSRevive Beta/Dev plugins.
+
+Track: Dev pre-release (v0.1.x-dev). Persistent Dev signing active from v0.1.0-dev.2 onward.
+</desc>
+		<license>AGPL-3.0-or-later</license>
+		<categories>System,Connectivity</categories>
+		<category>System</category>
+		<web>https://github.com/fossrevive</web>
+		<source>https://github.com/fossrevive/madhu-assistant</source>
+		<tracker>https://github.com/fossrevive/madhu-assistant/issues</tracker>
+		<author>FOSSRevive</author>
+		<email>fossrevive@proton.me</email>
+		<marketversion></marketversion>
+		<marketvercode>1006</marketvercode>
+		<package>
+			<version>0.1.0-dev.4</version>
+			<versioncode>1006</versioncode>
+			<apkname>madhu-assistant-v0.1.0-dev.4.apk</apkname>
+			<hash type="sha256">5895706892fa54bfc542443e3ecef6a8d92d971ed5131aa01885df28ee5e8f00</hash>
+			<size>1234885</size>
+			<sdkver>26</sdkver>
+			<targetSdkVersion>35</targetSdkVersion>
+			<added>2026-12-19</added>
+			<sig>801a53483539bffb3522e2c90fb0e354</sig>
+			<permissions>RECORD_AUDIO,io.github.fossrevive.assistant.dev.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION,moe.shizuku.manager.permission.API_V23</permissions>
+			<nativecode>arm64-v8a,armeabi-v7a,x86,x86_64</nativecode>
+		</package>
+	</application>
+	<application id="io.github.fossrevive.dbviewer.dev">
+		<id>io.github.fossrevive.dbviewer.dev</id>
+		<added>2026-12-19</added>
+		<lastupdated>2026-12-19</lastupdated>
+		<name>Madhu DB Viewer</name>
+		<summary>Offline SQLite &amp; Room developer database inspector (zero Internet).</summary>
+		<desc>Madhu DB Viewer lets developers inspect local SQLite and Room databases on-device with zero network permissions.
+
+Highlights:
+- 100% offline inspection with zero INTERNET permission.
+- Companion developer tool for the FOSSRevive Android ecosystem.
+
+Track: Dev pre-release (v0.1.x-dev).
+</desc>
+		<license>AGPL-3.0-or-later</license>
+		<categories>Development,System</categories>
+		<category>Development</category>
+		<web>https://github.com/fossrevive</web>
+		<source>https://github.com/fossrevive/madhu-db-viewer</source>
+		<tracker>https://github.com/fossrevive/madhu-db-viewer/issues</tracker>
+		<author>FOSSRevive</author>
+		<email>fossrevive@proton.me</email>
+		<marketversion></marketversion>
+		<marketvercode>1006</marketvercode>
+		<package>
+			<version>0.1.0-dev.3</version>
+			<versioncode>1006</versioncode>
+			<apkname>madhu-db-viewer-v0.1.0-dev.3.apk</apkname>
+			<hash type="sha256">56cf680ae98a42573efe1e92584b7851b99405c67345d05cebe3299edea790ab</hash>
+			<size>1046529</size>
+			<sdkver>26</sdkver>
+			<targetSdkVersion>35</targetSdkVersion>
+			<added>2026-12-19</added>
+			<sig>7c40607d2af384915ff90e1dd4751745</sig>
+			<permissions>io.github.fossrevive.dbviewer.dev.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</permissions>
+			<nativecode>arm64-v8a,armeabi-v7a,x86,x86_64</nativecode>
+		</package>
+	</application>
+	<application id="io.github.fossrevive.qr.dev">
+		<id>io.github.fossrevive.qr.dev</id>
+		<added>2026-12-19</added>
+		<lastupdated>2026-12-19</lastupdated>
+		<name>Madhu QR</name>
+		<summary>Material 3 zero-permission on-screen UPI &amp; QR scanner (no Internet, no Camera).</summary>
+		<desc>Madhu QR scans QR and UPI codes directly from your screen or screenshots with zero invasive permissions.
+
+Highlights:
+- Material 3 Jetpack Compose UI with dynamic color, 4-pass offline ZXing decoder (incl. dark-mode inverted QR), Photo Picker, and local history.
+- Zero INTERNET, zero CAMERA, zero STORAGE, and zero AccessibilityService permissions.
+- Quick Settings tile + Share-sheet (ACTION_SEND) support with optional on-demand Shizuku capture and unsafe URI blocking.
+
+Track: Dev pre-release (v0.1.x-dev). Persistent Dev signing active from v0.1.0-dev.2 onward.
+</desc>
+		<license>AGPL-3.0-or-later</license>
+		<categories>System,Security,Connectivity</categories>
+		<category>System</category>
+		<web>https://github.com/fossrevive</web>
+		<source>https://github.com/fossrevive/madhu-qr</source>
+		<tracker>https://github.com/fossrevive/madhu-qr/issues</tracker>
+		<author>FOSSRevive</author>
+		<email>fossrevive@proton.me</email>
+		<marketversion></marketversion>
+		<marketvercode>1011</marketvercode>
+		<package>
+			<version>0.1.0-dev.11</version>
+			<versioncode>1011</versioncode>
+			<apkname>madhu-qr-v0.1.0-dev.11.apk</apkname>
+			<hash type="sha256">ff8acf1476c0f0115f23d18a777b79f050ca4cab13b04e3cacdee672ff0a143f</hash>
+			<size>1532001</size>
+			<sdkver>26</sdkver>
+			<targetSdkVersion>35</targetSdkVersion>
+			<added>2026-12-19</added>
+			<sig>2ffba5d9a777de3443306f5b2d736f9d</sig>
+			<permissions>FOREGROUND_SERVICE,FOREGROUND_SERVICE_MEDIA_PROJECTION,FOREGROUND_SERVICE_SPECIAL_USE,SYSTEM_ALERT_WINDOW,io.github.fossrevive.qr.dev.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION,moe.shizuku.manager.permission.API_V23</permissions>
+			<nativecode>arm64-v8a,armeabi-v7a,x86,x86_64</nativecode>
+		</package>
+		<package>
+			<version>0.1.0-dev.10</version>
+			<versioncode>1010</versioncode>
+			<apkname>madhu-qr-v0.1.0-dev.10.apk</apkname>
+			<hash type="sha256">80388daff6bf016c9356fe231a6a225fb8635d1dff5d6051f6ffbe621176504c</hash>
+			<size>1513249</size>
+			<sdkver>26</sdkver>
+			<targetSdkVersion>35</targetSdkVersion>
+			<added>2026-12-19</added>
+			<sig>2ffba5d9a777de3443306f5b2d736f9d</sig>
+			<permissions>FOREGROUND_SERVICE,FOREGROUND_SERVICE_MEDIA_PROJECTION,FOREGROUND_SERVICE_SPECIAL_USE,SYSTEM_ALERT_WINDOW,io.github.fossrevive.qr.dev.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION,moe.shizuku.manager.permission.API_V23</permissions>
+			<nativecode>arm64-v8a,armeabi-v7a,x86,x86_64</nativecode>
+		</package>
+		<package>
+			<version>0.1.0-dev.4</version>
+			<versioncode>1006</versioncode>
+			<apkname>madhu-qr-v0.1.0-dev.4.apk</apkname>
+			<hash type="sha256">95e071d69241b6f9522ad6b2fe7e29e67bf2ed460fed7b0ba0a8daae5b249a74</hash>
+			<size>1480045</size>
+			<sdkver>26</sdkver>
+			<targetSdkVersion>35</targetSdkVersion>
+			<added>2026-12-19</added>
+			<sig>2ffba5d9a777de3443306f5b2d736f9d</sig>
+			<permissions>FOREGROUND_SERVICE,FOREGROUND_SERVICE_MEDIA_PROJECTION,io.github.fossrevive.qr.dev.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION,moe.shizuku.manager.permission.API_V23</permissions>
+			<nativecode>arm64-v8a,armeabi-v7a,x86,x86_64</nativecode>
+		</package>
+	</application>
+	<application id="io.github.fossrevive.stt.dev">
+		<id>io.github.fossrevive.stt.dev</id>
+		<added>2026-12-19</added>
+		<lastupdated>2026-12-19</lastupdated>
+		<name>Madhu STT</name>
+		<summary>Shared offline Sherpa-ONNX speech-to-text &amp; speaker diarization plugin.</summary>
+		<desc>Madhu STT provides a shared offline voice transcription engine for FOSSRevive apps with zero network access.
+
+Highlights:
+- Zero INTERNET permission; imports user-selected ONNX model packs safely via Storage Access Framework with SHA-256 and zip-slip checks.
+- Bounded 256 KB circular audio ring buffer and idle model-unload arbiter to protect low-RAM Android devices.
+
+Track: Dev pre-release (v0.1.x-dev).
+</desc>
+		<license>AGPL-3.0-or-later</license>
+		<categories>Multimedia,System,Writing</categories>
+		<category>Multimedia</category>
+		<web>https://github.com/fossrevive</web>
+		<source>https://github.com/fossrevive/madhu-stt</source>
+		<tracker>https://github.com/fossrevive/madhu-stt/issues</tracker>
+		<author>FOSSRevive</author>
+		<email>fossrevive@proton.me</email>
+		<marketversion></marketversion>
+		<marketvercode>1006</marketvercode>
+		<package>
+			<version>0.1.0-dev.3</version>
+			<versioncode>1006</versioncode>
+			<apkname>madhu-stt-v0.1.0-dev.3.apk</apkname>
+			<hash type="sha256">d158a6502ae26fa98e137c34998078a72b0947f2e7071e976e27641a23daeb34</hash>
+			<size>1047609</size>
+			<sdkver>26</sdkver>
+			<targetSdkVersion>35</targetSdkVersion>
+			<added>2026-12-19</added>
+			<sig>7100da9bae5f2c201f87a24a9c275d1d</sig>
+			<permissions>FOREGROUND_SERVICE,FOREGROUND_SERVICE_MICROPHONE,POST_NOTIFICATIONS,RECORD_AUDIO,io.github.fossrevive.stt.dev.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</permissions>
+			<nativecode>arm64-v8a,armeabi-v7a,x86,x86_64</nativecode>
+		</package>
+	</application>
+	<application id="io.github.fossrevive.toggles.dev">
+		<id>io.github.fossrevive.toggles.dev</id>
+		<added>2026-12-19</added>
+		<lastupdated>2026-12-19</lastupdated>
+		<name>Madhu Toggles</name>
+		<summary>Custom Quick Settings toggles utility (100% offline, zero Internet).</summary>
+		<desc>Madhu Toggles adds lightweight, privacy-respecting Quick Settings utility tiles to Android.
+
+Highlights:
+- 100% offline with zero INTERNET permission and zero background telemetry.
+- Built on FOSSRevive modular contracts and signed with persistent Dev keys for clean updates.
+
+Track: Dev pre-release (v0.1.x-dev).
+</desc>
+		<license>AGPL-3.0-or-later</license>
+		<categories>System,Theming</categories>
+		<category>System</category>
+		<web>https://github.com/fossrevive</web>
+		<source>https://github.com/fossrevive/madhu-toggles</source>
+		<tracker>https://github.com/fossrevive/madhu-toggles/issues</tracker>
+		<author>FOSSRevive</author>
+		<email>fossrevive@proton.me</email>
+		<marketversion></marketversion>
+		<marketvercode>1006</marketvercode>
+		<package>
+			<version>0.1.0-dev.3</version>
+			<versioncode>1006</versioncode>
+			<apkname>madhu-toggles-v0.1.0-dev.3.apk</apkname>
+			<hash type="sha256">e384fdd1ff362e77ea6114fba9448950087a2dd732cb919e658bf32b505f5f6a</hash>
+			<size>1250725</size>
+			<sdkver>26</sdkver>
+			<targetSdkVersion>35</targetSdkVersion>
+			<added>2026-12-19</added>
+			<sig>5deecaa1e157489c7da07b9b2517c30b</sig>
+			<permissions>ACCESS_NOTIFICATION_POLICY,WRITE_SETTINGS,io.github.fossrevive.toggles.dev.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION,moe.shizuku.manager.permission.API_V23</permissions>
+			<nativecode>arm64-v8a,armeabi-v7a,x86,x86_64</nativecode>
+		</package>
+	</application>
+	<application id="io.github.fossrevive.madhumangal.dev">
+		<id>io.github.fossrevive.madhumangal.dev</id>
+		<added>2026-12-19</added>
+		<lastupdated>2026-12-19</lastupdated>
+		<name>Madhumangal Dev</name>
+		<summary>Offline-first AI assistant with on-screen OCR, QR scan, and local voice.</summary>
+		<desc>Madhumangal is an offline-first, zero-telemetry Android personal assistant built under FOSSRevive.
+
+Highlights:
+- Hands-free on-screen OCR and QR scanning via VoiceInteraction, opt-in Accessibility, Shizuku, or MediaProjection.
+- Modular voice and plugin ecosystem supporting offline Sherpa-ONNX/Vosk STT, calendar/alarm tools, and hybrid local/LAN/cloud LLM routing.
+- Zero-permission suggestions box (fossrevive@proton.me) and persistent Beta signing for clean in-place updates.
+
+Track: Beta (early testing - more stable than Dev; wait for v1.0+ Stable for general production use).
+</desc>
+		<license>AGPL-3.0-or-later</license>
+		<categories>System,Writing,Connectivity</categories>
+		<category>System</category>
+		<web>https://github.com/fossrevive</web>
+		<source>https://github.com/fossrevive/madhumangal</source>
+		<tracker>https://github.com/fossrevive/madhumangal/issues</tracker>
+		<author>FOSSRevive</author>
+		<email>fossrevive@proton.me</email>
+		<marketversion></marketversion>
+		<marketvercode>1101</marketvercode>
+		<package>
+			<version>0.2.0-dev.101</version>
+			<versioncode>1101</versioncode>
+			<apkname>madhumangal-dev-20261217-1150-arm64-v8a.apk</apkname>
+			<hash type="sha256">a7131eb28e402d265ee84c9debb5f896afbba82720ebf151c66ce7900f667c06</hash>
+			<size>15093642</size>
+			<sdkver>26</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2026-12-19</added>
+			<sig>810a2720cb9af7321e3acd1acff26b75</sig>
+			<permissions>ACCESS_BACKGROUND_LOCATION,ACCESS_COARSE_LOCATION,ACCESS_FINE_LOCATION,ACCESS_NETWORK_STATE,CAMERA,CHANGE_WIFI_MULTICAST_STATE,FOREGROUND_SERVICE,FOREGROUND_SERVICE_MEDIA_PROJECTION,FOREGROUND_SERVICE_MICROPHONE,INTERNET,POST_NOTIFICATIONS,READ_CALENDAR,READ_EXTERNAL_STORAGE,RECEIVE_BOOT_COMPLETED,RECORD_AUDIO,REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,SCHEDULE_EXACT_ALARM,SYSTEM_ALERT_WINDOW,WAKE_LOCK,WRITE_CALENDAR,WRITE_EXTERNAL_STORAGE,io.github.fossrevive.madhumangal.dev.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION,moe.shizuku.manager.permission.API_V23</permissions>
+			<uses-permission maxSdkVersion="32" name="android.permission.READ_EXTERNAL_STORAGE"/>
+			<uses-permission maxSdkVersion="29" name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+			<nativecode>arm64-v8a</nativecode>
+		</package>
+		<package>
+			<version>0.2.0-dev.100</version>
+			<versioncode>1100</versioncode>
+			<apkname>madhumangal-dev-20261217-1120-arm64-v8a.apk</apkname>
+			<hash type="sha256">756331ac6a9ab079383ed44706c93270befb5506a158d6e52913b5e2229debd8</hash>
+			<size>15093638</size>
+			<sdkver>26</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2026-12-19</added>
+			<sig>810a2720cb9af7321e3acd1acff26b75</sig>
+			<permissions>ACCESS_BACKGROUND_LOCATION,ACCESS_COARSE_LOCATION,ACCESS_FINE_LOCATION,ACCESS_NETWORK_STATE,CAMERA,CHANGE_WIFI_MULTICAST_STATE,FOREGROUND_SERVICE,FOREGROUND_SERVICE_MEDIA_PROJECTION,FOREGROUND_SERVICE_MICROPHONE,INTERNET,POST_NOTIFICATIONS,READ_CALENDAR,READ_EXTERNAL_STORAGE,RECEIVE_BOOT_COMPLETED,RECORD_AUDIO,REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,SCHEDULE_EXACT_ALARM,SYSTEM_ALERT_WINDOW,WAKE_LOCK,WRITE_CALENDAR,WRITE_EXTERNAL_STORAGE,io.github.fossrevive.madhumangal.dev.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION,moe.shizuku.manager.permission.API_V23</permissions>
+			<uses-permission maxSdkVersion="32" name="android.permission.READ_EXTERNAL_STORAGE"/>
+			<uses-permission maxSdkVersion="29" name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+			<nativecode>arm64-v8a</nativecode>
+		</package>
+	</application>
+</fdroid>

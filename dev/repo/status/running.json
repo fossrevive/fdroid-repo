@@ -1,0 +1,52 @@
+{
+  "/etc/issue.net": "Ubuntu 26.04.1 LTS",
+  "antiFeatures": {},
+  "apksigner": "/usr/bin/apksigner",
+  "archivePolicy0": [],
+  "commandLine": [
+    "/usr/bin/fdroid update",
+    "--create-metadata",
+    "--use-date-from-apk",
+    "--pretty"
+  ],
+  "disabled": [],
+  "endTimestamp": 1797670782345,
+  "failedBuilds": {},
+  "jarsigner": "/usr/lib/jvm/default-java/bin/jarsigner",
+  "keytool": "/usr/lib/jvm/default-java/bin/keytool",
+  "needsUpdate": [
+    "io.github.fossrevive.assistant.dev",
+    "io.github.fossrevive.dbviewer.dev",
+    "io.github.fossrevive.madhumangal.dev",
+    "io.github.fossrevive.qr.dev",
+    "io.github.fossrevive.stt.dev",
+    "io.github.fossrevive.toggles.dev"
+  ],
+  "noPackages": [
+    "io.github.fossrevive.assistant.dev",
+    "io.github.fossrevive.dbviewer.dev",
+    "io.github.fossrevive.madhumangal.dev",
+    "io.github.fossrevive.qr.dev",
+    "io.github.fossrevive.stt.dev",
+    "io.github.fossrevive.toggles.dev"
+  ],
+  "noUpdateCheck": [
+    "io.github.fossrevive.assistant.dev",
+    "io.github.fossrevive.dbviewer.dev",
+    "io.github.fossrevive.madhumangal.dev",
+    "io.github.fossrevive.qr.dev",
+    "io.github.fossrevive.stt.dev",
+    "io.github.fossrevive.toggles.dev"
+  ],
+  "stages": {
+    "delete_disabled_builds": 1797670776376,
+    "index.make repo": 1797670779712,
+    "prepare_apps repo": 1797670779599,
+    "process_apks": 1797670776376,
+    "read_added_date_from_all_apks": 1797670779599,
+    "remove_apks": 1797670779598,
+    "scan_repo_files": 1797670779597
+  },
+  "startTimestamp": 1797670776000,
+  "subcommand": "update"
+}

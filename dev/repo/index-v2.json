@@ -1,0 +1,961 @@
+{
+  "repo": {
+    "name": {
+      "en-US": "FOSSRevive Dev & All-Variants Repo"
+    },
+    "description": {
+      "en-US": "Dev & pre-release/alpha builds across all 6 FOSSRevive apps (including Madhu Assistant & DB Viewer)."
+    },
+    "icon": {
+      "en-US": {
+        "name": "/icons/fdroid-icon.png",
+        "sha256": "6c5020dfc8d2631b0d5730923de3fc2132edb1c867a99b795060490b7f7000e0",
+        "size": 7619
+      }
+    },
+    "address": "https://fossrevive.github.io/fdroid-repo/dev/repo",
+    "timestamp": 1797670779000,
+    "categories": {
+      "Connectivity": {
+        "name": {
+          "en-US": "Connectivity"
+        }
+      },
+      "Development": {
+        "name": {
+          "en-US": "Development"
+        }
+      },
+      "Multimedia": {
+        "name": {
+          "en-US": "Multimedia"
+        }
+      },
+      "Security": {
+        "name": {
+          "en-US": "Security"
+        }
+      },
+      "System": {
+        "name": {
+          "en-US": "System"
+        }
+      },
+      "Theming": {
+        "name": {
+          "en-US": "Theming"
+        }
+      },
+      "Writing": {
+        "name": {
+          "en-US": "Writing"
+        }
+      }
+    }
+  },
+  "packages": {
+    "io.github.fossrevive.assistant.dev": {
+      "metadata": {
+        "added": 1797670775000,
+        "categories": [
+          "System",
+          "Connectivity"
+        ],
+        "issueTracker": "https://github.com/fossrevive/madhu-assistant/issues",
+        "lastUpdated": 1797670775000,
+        "license": "AGPL-3.0-or-later",
+        "sourceCode": "https://github.com/fossrevive/madhu-assistant",
+        "webSite": "https://github.com/fossrevive",
+        "authorEmail": "fossrevive@proton.me",
+        "authorName": "FOSSRevive",
+        "name": {
+          "en-US": "Madhu Assistant"
+        },
+        "summary": {
+          "en-US": "Material 3 modular multi-assistant & plugin hub (zero Internet)."
+        },
+        "description": {
+          "en-US": "Madhu Assistant is a zero-INTERNET plugin-host assistant shell that routes voice, screen context, and external assistant slots via Madhu Contract.\n\nHighlights:\n- 3-tab Material 3 Command Hub, redesigned bottom VoiceInteraction overlay, voice capture routing, and slot priority reorder.\n- Strict CallerAuthSpec IPC allowlisting and Android 11+ discovery across FOSSRevive Beta/Dev plugins.\n\nTrack: Dev pre-release (v0.1.x-dev). Persistent Dev signing active from v0.1.0-dev.2 onward.\n"
+        },
+        "icon": {
+          "en-US": {
+            "name": "/io.github.fossrevive.assistant.dev/en-US/icon_MOqh6MXUha_WxcqKCh5eRGjFNbg50M7nzXYfAxNJxB0=.png",
+            "sha256": "30eaa1e8c5d485afd6c5ca8a0a1e5e4468c535b839d0cee7cd761f031349c41d",
+            "size": 7795
+          }
+        },
+        "preferredSigner": "d76799f91cd5f57a2b6dae387545d0ba8a8130e2c2610065f655e88c0b1f55b6"
+      },
+      "versions": {
+        "5895706892fa54bfc542443e3ecef6a8d92d971ed5131aa01885df28ee5e8f00": {
+          "added": 1797670775000,
+          "file": {
+            "name": "/madhu-assistant-v0.1.0-dev.4.apk",
+            "sha256": "5895706892fa54bfc542443e3ecef6a8d92d971ed5131aa01885df28ee5e8f00",
+            "size": 1234885
+          },
+          "manifest": {
+            "nativecode": [
+              "arm64-v8a",
+              "armeabi-v7a",
+              "x86",
+              "x86_64"
+            ],
+            "versionName": "0.1.0-dev.4",
+            "versionCode": 1006,
+            "usesSdk": {
+              "minSdkVersion": 26,
+              "targetSdkVersion": 35
+            },
+            "signer": {
+              "sha256": [
+                "d76799f91cd5f57a2b6dae387545d0ba8a8130e2c2610065f655e88c0b1f55b6"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.RECORD_AUDIO"
+              },
+              {
+                "name": "io.github.fossrevive.assistant.dev.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+              },
+              {
+                "name": "moe.shizuku.manager.permission.API_V23"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "io.github.fossrevive.dbviewer.dev": {
+      "metadata": {
+        "added": 1797670775000,
+        "categories": [
+          "Development",
+          "System"
+        ],
+        "issueTracker": "https://github.com/fossrevive/madhu-db-viewer/issues",
+        "lastUpdated": 1797670775000,
+        "license": "AGPL-3.0-or-later",
+        "sourceCode": "https://github.com/fossrevive/madhu-db-viewer",
+        "webSite": "https://github.com/fossrevive",
+        "authorEmail": "fossrevive@proton.me",
+        "authorName": "FOSSRevive",
+        "name": {
+          "en-US": "Madhu DB Viewer"
+        },
+        "summary": {
+          "en-US": "Offline SQLite & Room developer database inspector (zero Internet)."
+        },
+        "description": {
+          "en-US": "Madhu DB Viewer lets developers inspect local SQLite and Room databases on-device with zero network permissions.\n\nHighlights:\n- 100% offline inspection with zero INTERNET permission.\n- Companion developer tool for the FOSSRevive Android ecosystem.\n\nTrack: Dev pre-release (v0.1.x-dev).\n"
+        },
+        "icon": {
+          "en-US": {
+            "name": "/io.github.fossrevive.dbviewer.dev/en-US/icon_9qYOzo8xsvpzB_BLybaH2GIqzpgytEQ2vYiPs0NMVoE=.png",
+            "sha256": "f6a60ece8f31b2fa7307f04bc9b687d8622ace9832b44436bd888fb3434c5681",
+            "size": 8179
+          }
+        },
+        "preferredSigner": "d926ae292d9524c3368b77e382c556f15fa2a5f55524551eaaa14a7f9569a9a6"
+      },
+      "versions": {
+        "56cf680ae98a42573efe1e92584b7851b99405c67345d05cebe3299edea790ab": {
+          "added": 1797670775000,
+          "file": {
+            "name": "/madhu-db-viewer-v0.1.0-dev.3.apk",
+            "sha256": "56cf680ae98a42573efe1e92584b7851b99405c67345d05cebe3299edea790ab",
+            "size": 1046529
+          },
+          "manifest": {
+            "nativecode": [
+              "arm64-v8a",
+              "armeabi-v7a",
+              "x86",
+              "x86_64"
+            ],
+            "versionName": "0.1.0-dev.3",
+            "versionCode": 1006,
+            "usesSdk": {
+              "minSdkVersion": 26,
+              "targetSdkVersion": 35
+            },
+            "signer": {
+              "sha256": [
+                "d926ae292d9524c3368b77e382c556f15fa2a5f55524551eaaa14a7f9569a9a6"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "io.github.fossrevive.dbviewer.dev.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "io.github.fossrevive.madhumangal.dev": {
+      "metadata": {
+        "added": 1797670761000,
+        "categories": [
+          "System",
+          "Writing",
+          "Connectivity"
+        ],
+        "issueTracker": "https://github.com/fossrevive/madhumangal/issues",
+        "lastUpdated": 1797670765000,
+        "license": "AGPL-3.0-or-later",
+        "sourceCode": "https://github.com/fossrevive/madhumangal",
+        "webSite": "https://github.com/fossrevive",
+        "authorEmail": "fossrevive@proton.me",
+        "authorName": "FOSSRevive",
+        "name": {
+          "en-US": "Madhumangal Dev"
+        },
+        "summary": {
+          "en-US": "Offline-first AI assistant with on-screen OCR, QR scan, and local voice."
+        },
+        "description": {
+          "en-US": "Madhumangal is an offline-first, zero-telemetry Android personal assistant built under FOSSRevive.\n\nHighlights:\n- Hands-free on-screen OCR and QR scanning via VoiceInteraction, opt-in Accessibility, Shizuku, or MediaProjection.\n- Modular voice and plugin ecosystem supporting offline Sherpa-ONNX/Vosk STT, calendar/alarm tools, and hybrid local/LAN/cloud LLM routing.\n- Zero-permission suggestions box (fossrevive@proton.me) and persistent Beta signing for clean in-place updates.\n\nTrack: Beta (early testing - more stable than Dev; wait for v1.0+ Stable for general production use).\n"
+        },
+        "icon": {
+          "en-US": {
+            "name": "/io.github.fossrevive.madhumangal.dev/en-US/icon_7cFk1I2T0MIvZR5F9d6Faoz5S7NXM2AytvCcDvyVMw0=.png",
+            "sha256": "edc164d48d93d0c22f651e45f5de856a8cf94bb357336032b6f09c0efc95330d",
+            "size": 5368
+          }
+        },
+        "preferredSigner": "24a4fb728926afe58c874743490fc0c2bf67df7493c782a1dacc5169c3bad5c0"
+      },
+      "versions": {
+        "a7131eb28e402d265ee84c9debb5f896afbba82720ebf151c66ce7900f667c06": {
+          "added": 1797670761000,
+          "file": {
+            "name": "/madhumangal-dev-20261217-1150-arm64-v8a.apk",
+            "sha256": "a7131eb28e402d265ee84c9debb5f896afbba82720ebf151c66ce7900f667c06",
+            "size": 15093642
+          },
+          "manifest": {
+            "nativecode": [
+              "arm64-v8a"
+            ],
+            "versionName": "0.2.0-dev.101",
+            "versionCode": 1101,
+            "usesSdk": {
+              "minSdkVersion": 26,
+              "targetSdkVersion": 36
+            },
+            "signer": {
+              "sha256": [
+                "24a4fb728926afe58c874743490fc0c2bf67df7493c782a1dacc5169c3bad5c0"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.RECORD_AUDIO"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_MICROPHONE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION"
+              },
+              {
+                "name": "android.permission.SYSTEM_ALERT_WINDOW"
+              },
+              {
+                "name": "android.permission.POST_NOTIFICATIONS"
+              },
+              {
+                "name": "android.permission.WAKE_LOCK"
+              },
+              {
+                "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+              },
+              {
+                "name": "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
+              },
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.ACCESS_NETWORK_STATE"
+              },
+              {
+                "name": "android.permission.CHANGE_WIFI_MULTICAST_STATE"
+              },
+              {
+                "name": "android.permission.CAMERA"
+              },
+              {
+                "name": "android.permission.READ_CALENDAR"
+              },
+              {
+                "name": "android.permission.WRITE_CALENDAR"
+              },
+              {
+                "name": "android.permission.SCHEDULE_EXACT_ALARM"
+              },
+              {
+                "name": "android.permission.ACCESS_FINE_LOCATION"
+              },
+              {
+                "name": "android.permission.ACCESS_COARSE_LOCATION"
+              },
+              {
+                "name": "android.permission.ACCESS_BACKGROUND_LOCATION"
+              },
+              {
+                "name": "android.permission.READ_EXTERNAL_STORAGE",
+                "maxSdkVersion": 32
+              },
+              {
+                "name": "android.permission.WRITE_EXTERNAL_STORAGE",
+                "maxSdkVersion": 29
+              },
+              {
+                "name": "io.github.fossrevive.madhumangal.dev.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+              },
+              {
+                "name": "moe.shizuku.manager.permission.API_V23"
+              }
+            ]
+          }
+        },
+        "537ece9febe775c497c928e05e8e73e6d37711597fa7e0cf02cfcf5378a53635": {
+          "added": 1797670762000,
+          "file": {
+            "name": "/madhumangal-dev-20261217-1150-universal.apk",
+            "sha256": "537ece9febe775c497c928e05e8e73e6d37711597fa7e0cf02cfcf5378a53635",
+            "size": 45779196
+          },
+          "manifest": {
+            "nativecode": [
+              "arm64-v8a",
+              "armeabi",
+              "armeabi-v7a",
+              "mips",
+              "mips64",
+              "x86",
+              "x86_64"
+            ],
+            "versionName": "0.2.0-dev.101",
+            "versionCode": 1101,
+            "usesSdk": {
+              "minSdkVersion": 26,
+              "targetSdkVersion": 36
+            },
+            "signer": {
+              "sha256": [
+                "24a4fb728926afe58c874743490fc0c2bf67df7493c782a1dacc5169c3bad5c0"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.RECORD_AUDIO"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_MICROPHONE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION"
+              },
+              {
+                "name": "android.permission.SYSTEM_ALERT_WINDOW"
+              },
+              {
+                "name": "android.permission.POST_NOTIFICATIONS"
+              },
+              {
+                "name": "android.permission.WAKE_LOCK"
+              },
+              {
+                "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+              },
+              {
+                "name": "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
+              },
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.ACCESS_NETWORK_STATE"
+              },
+              {
+                "name": "android.permission.CHANGE_WIFI_MULTICAST_STATE"
+              },
+              {
+                "name": "android.permission.CAMERA"
+              },
+              {
+                "name": "android.permission.READ_CALENDAR"
+              },
+              {
+                "name": "android.permission.WRITE_CALENDAR"
+              },
+              {
+                "name": "android.permission.SCHEDULE_EXACT_ALARM"
+              },
+              {
+                "name": "android.permission.ACCESS_FINE_LOCATION"
+              },
+              {
+                "name": "android.permission.ACCESS_COARSE_LOCATION"
+              },
+              {
+                "name": "android.permission.ACCESS_BACKGROUND_LOCATION"
+              },
+              {
+                "name": "android.permission.READ_EXTERNAL_STORAGE",
+                "maxSdkVersion": 32
+              },
+              {
+                "name": "android.permission.WRITE_EXTERNAL_STORAGE",
+                "maxSdkVersion": 29
+              },
+              {
+                "name": "io.github.fossrevive.madhumangal.dev.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+              },
+              {
+                "name": "moe.shizuku.manager.permission.API_V23"
+              }
+            ]
+          }
+        },
+        "756331ac6a9ab079383ed44706c93270befb5506a158d6e52913b5e2229debd8": {
+          "added": 1797670763000,
+          "file": {
+            "name": "/madhumangal-dev-20261217-1120-arm64-v8a.apk",
+            "sha256": "756331ac6a9ab079383ed44706c93270befb5506a158d6e52913b5e2229debd8",
+            "size": 15093638
+          },
+          "manifest": {
+            "nativecode": [
+              "arm64-v8a"
+            ],
+            "versionName": "0.2.0-dev.100",
+            "versionCode": 1100,
+            "usesSdk": {
+              "minSdkVersion": 26,
+              "targetSdkVersion": 36
+            },
+            "signer": {
+              "sha256": [
+                "24a4fb728926afe58c874743490fc0c2bf67df7493c782a1dacc5169c3bad5c0"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.RECORD_AUDIO"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_MICROPHONE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION"
+              },
+              {
+                "name": "android.permission.SYSTEM_ALERT_WINDOW"
+              },
+              {
+                "name": "android.permission.POST_NOTIFICATIONS"
+              },
+              {
+                "name": "android.permission.WAKE_LOCK"
+              },
+              {
+                "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+              },
+              {
+                "name": "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
+              },
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.ACCESS_NETWORK_STATE"
+              },
+              {
+                "name": "android.permission.CHANGE_WIFI_MULTICAST_STATE"
+              },
+              {
+                "name": "android.permission.CAMERA"
+              },
+              {
+                "name": "android.permission.READ_CALENDAR"
+              },
+              {
+                "name": "android.permission.WRITE_CALENDAR"
+              },
+              {
+                "name": "android.permission.SCHEDULE_EXACT_ALARM"
+              },
+              {
+                "name": "android.permission.ACCESS_FINE_LOCATION"
+              },
+              {
+                "name": "android.permission.ACCESS_COARSE_LOCATION"
+              },
+              {
+                "name": "android.permission.ACCESS_BACKGROUND_LOCATION"
+              },
+              {
+                "name": "android.permission.READ_EXTERNAL_STORAGE",
+                "maxSdkVersion": 32
+              },
+              {
+                "name": "android.permission.WRITE_EXTERNAL_STORAGE",
+                "maxSdkVersion": 29
+              },
+              {
+                "name": "io.github.fossrevive.madhumangal.dev.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+              },
+              {
+                "name": "moe.shizuku.manager.permission.API_V23"
+              }
+            ]
+          }
+        },
+        "4b64cf8fdb7d277a34cb60b70bbe0eaf8446e644a7774ba500c5056ff72f0aef": {
+          "added": 1797670765000,
+          "file": {
+            "name": "/madhumangal-dev-20261217-1120-universal.apk",
+            "sha256": "4b64cf8fdb7d277a34cb60b70bbe0eaf8446e644a7774ba500c5056ff72f0aef",
+            "size": 45779192
+          },
+          "manifest": {
+            "nativecode": [
+              "arm64-v8a",
+              "armeabi",
+              "armeabi-v7a",
+              "mips",
+              "mips64",
+              "x86",
+              "x86_64"
+            ],
+            "versionName": "0.2.0-dev.100",
+            "versionCode": 1100,
+            "usesSdk": {
+              "minSdkVersion": 26,
+              "targetSdkVersion": 36
+            },
+            "signer": {
+              "sha256": [
+                "24a4fb728926afe58c874743490fc0c2bf67df7493c782a1dacc5169c3bad5c0"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.RECORD_AUDIO"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_MICROPHONE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION"
+              },
+              {
+                "name": "android.permission.SYSTEM_ALERT_WINDOW"
+              },
+              {
+                "name": "android.permission.POST_NOTIFICATIONS"
+              },
+              {
+                "name": "android.permission.WAKE_LOCK"
+              },
+              {
+                "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+              },
+              {
+                "name": "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
+              },
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.ACCESS_NETWORK_STATE"
+              },
+              {
+                "name": "android.permission.CHANGE_WIFI_MULTICAST_STATE"
+              },
+              {
+                "name": "android.permission.CAMERA"
+              },
+              {
+                "name": "android.permission.READ_CALENDAR"
+              },
+              {
+                "name": "android.permission.WRITE_CALENDAR"
+              },
+              {
+                "name": "android.permission.SCHEDULE_EXACT_ALARM"
+              },
+              {
+                "name": "android.permission.ACCESS_FINE_LOCATION"
+              },
+              {
+                "name": "android.permission.ACCESS_COARSE_LOCATION"
+              },
+              {
+                "name": "android.permission.ACCESS_BACKGROUND_LOCATION"
+              },
+              {
+                "name": "android.permission.READ_EXTERNAL_STORAGE",
+                "maxSdkVersion": 32
+              },
+              {
+                "name": "android.permission.WRITE_EXTERNAL_STORAGE",
+                "maxSdkVersion": 29
+              },
+              {
+                "name": "io.github.fossrevive.madhumangal.dev.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+              },
+              {
+                "name": "moe.shizuku.manager.permission.API_V23"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "io.github.fossrevive.qr.dev": {
+      "metadata": {
+        "added": 1797670771000,
+        "categories": [
+          "System",
+          "Security",
+          "Connectivity"
+        ],
+        "issueTracker": "https://github.com/fossrevive/madhu-qr/issues",
+        "lastUpdated": 1797670773000,
+        "license": "AGPL-3.0-or-later",
+        "sourceCode": "https://github.com/fossrevive/madhu-qr",
+        "webSite": "https://github.com/fossrevive",
+        "authorEmail": "fossrevive@proton.me",
+        "authorName": "FOSSRevive",
+        "name": {
+          "en-US": "Madhu QR"
+        },
+        "summary": {
+          "en-US": "Material 3 zero-permission on-screen UPI & QR scanner (no Internet, no Camera)."
+        },
+        "description": {
+          "en-US": "Madhu QR scans QR and UPI codes directly from your screen or screenshots with zero invasive permissions.\n\nHighlights:\n- Material 3 Jetpack Compose UI with dynamic color, 4-pass offline ZXing decoder (incl. dark-mode inverted QR), Photo Picker, and local history.\n- Zero INTERNET, zero CAMERA, zero STORAGE, and zero AccessibilityService permissions.\n- Quick Settings tile + Share-sheet (ACTION_SEND) support with optional on-demand Shizuku capture and unsafe URI blocking.\n\nTrack: Dev pre-release (v0.1.x-dev). Persistent Dev signing active from v0.1.0-dev.2 onward.\n"
+        },
+        "icon": {
+          "en-US": {
+            "name": "/io.github.fossrevive.qr.dev/en-US/icon_WnV9W7hi6jLtx1-G7gsiYJ-WOS0gKu_Sg5waVjZ9_qM=.png",
+            "sha256": "5a757d5bb862ea32edc75f86ee0b22609f96392d202aefd2839c1a56367dfea3",
+            "size": 11061
+          }
+        },
+        "preferredSigner": "db2b3d73680b82ce8c37fb93ff9fb9ed3d0dcb25c36bae187d92a6e2fbd21cf9"
+      },
+      "versions": {
+        "ff8acf1476c0f0115f23d18a777b79f050ca4cab13b04e3cacdee672ff0a143f": {
+          "added": 1797670771000,
+          "file": {
+            "name": "/madhu-qr-v0.1.0-dev.11.apk",
+            "sha256": "ff8acf1476c0f0115f23d18a777b79f050ca4cab13b04e3cacdee672ff0a143f",
+            "size": 1532001
+          },
+          "manifest": {
+            "nativecode": [
+              "arm64-v8a",
+              "armeabi-v7a",
+              "x86",
+              "x86_64"
+            ],
+            "versionName": "0.1.0-dev.11",
+            "versionCode": 1011,
+            "usesSdk": {
+              "minSdkVersion": 26,
+              "targetSdkVersion": 35
+            },
+            "signer": {
+              "sha256": [
+                "db2b3d73680b82ce8c37fb93ff9fb9ed3d0dcb25c36bae187d92a6e2fbd21cf9"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.FOREGROUND_SERVICE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
+              },
+              {
+                "name": "android.permission.SYSTEM_ALERT_WINDOW"
+              },
+              {
+                "name": "io.github.fossrevive.qr.dev.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+              },
+              {
+                "name": "moe.shizuku.manager.permission.API_V23"
+              }
+            ]
+          }
+        },
+        "80388daff6bf016c9356fe231a6a225fb8635d1dff5d6051f6ffbe621176504c": {
+          "added": 1797670772000,
+          "file": {
+            "name": "/madhu-qr-v0.1.0-dev.10.apk",
+            "sha256": "80388daff6bf016c9356fe231a6a225fb8635d1dff5d6051f6ffbe621176504c",
+            "size": 1513249
+          },
+          "manifest": {
+            "nativecode": [
+              "arm64-v8a",
+              "armeabi-v7a",
+              "x86",
+              "x86_64"
+            ],
+            "versionName": "0.1.0-dev.10",
+            "versionCode": 1010,
+            "usesSdk": {
+              "minSdkVersion": 26,
+              "targetSdkVersion": 35
+            },
+            "signer": {
+              "sha256": [
+                "db2b3d73680b82ce8c37fb93ff9fb9ed3d0dcb25c36bae187d92a6e2fbd21cf9"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.FOREGROUND_SERVICE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
+              },
+              {
+                "name": "android.permission.SYSTEM_ALERT_WINDOW"
+              },
+              {
+                "name": "io.github.fossrevive.qr.dev.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+              },
+              {
+                "name": "moe.shizuku.manager.permission.API_V23"
+              }
+            ]
+          }
+        },
+        "95e071d69241b6f9522ad6b2fe7e29e67bf2ed460fed7b0ba0a8daae5b249a74": {
+          "added": 1797670773000,
+          "file": {
+            "name": "/madhu-qr-v0.1.0-dev.4.apk",
+            "sha256": "95e071d69241b6f9522ad6b2fe7e29e67bf2ed460fed7b0ba0a8daae5b249a74",
+            "size": 1480045
+          },
+          "manifest": {
+            "nativecode": [
+              "arm64-v8a",
+              "armeabi-v7a",
+              "x86",
+              "x86_64"
+            ],
+            "versionName": "0.1.0-dev.4",
+            "versionCode": 1006,
+            "usesSdk": {
+              "minSdkVersion": 26,
+              "targetSdkVersion": 35
+            },
+            "signer": {
+              "sha256": [
+                "db2b3d73680b82ce8c37fb93ff9fb9ed3d0dcb25c36bae187d92a6e2fbd21cf9"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.FOREGROUND_SERVICE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION"
+              },
+              {
+                "name": "io.github.fossrevive.qr.dev.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+              },
+              {
+                "name": "moe.shizuku.manager.permission.API_V23"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "io.github.fossrevive.stt.dev": {
+      "metadata": {
+        "added": 1797670774000,
+        "categories": [
+          "Multimedia",
+          "System",
+          "Writing"
+        ],
+        "issueTracker": "https://github.com/fossrevive/madhu-stt/issues",
+        "lastUpdated": 1797670774000,
+        "license": "AGPL-3.0-or-later",
+        "sourceCode": "https://github.com/fossrevive/madhu-stt",
+        "webSite": "https://github.com/fossrevive",
+        "authorEmail": "fossrevive@proton.me",
+        "authorName": "FOSSRevive",
+        "name": {
+          "en-US": "Madhu STT"
+        },
+        "summary": {
+          "en-US": "Shared offline Sherpa-ONNX speech-to-text & speaker diarization plugin."
+        },
+        "description": {
+          "en-US": "Madhu STT provides a shared offline voice transcription engine for FOSSRevive apps with zero network access.\n\nHighlights:\n- Zero INTERNET permission; imports user-selected ONNX model packs safely via Storage Access Framework with SHA-256 and zip-slip checks.\n- Bounded 256 KB circular audio ring buffer and idle model-unload arbiter to protect low-RAM Android devices.\n\nTrack: Dev pre-release (v0.1.x-dev).\n"
+        },
+        "icon": {
+          "en-US": {
+            "name": "/io.github.fossrevive.stt.dev/en-US/icon_-y1OQniZhzB_a9xiuXZUm0XrXlx03GLu8lsJ1G-Bt6M=.png",
+            "sha256": "fb2d4e42789987307f6bdc62b976549b45eb5e5c74dc62eef25b09d46f81b7a3",
+            "size": 6530
+          }
+        },
+        "preferredSigner": "4b4fadcac0573f9c81d85e8c535c2c2ab4e7f1769bf8e0064f4db37ad5017c56"
+      },
+      "versions": {
+        "d158a6502ae26fa98e137c34998078a72b0947f2e7071e976e27641a23daeb34": {
+          "added": 1797670774000,
+          "file": {
+            "name": "/madhu-stt-v0.1.0-dev.3.apk",
+            "sha256": "d158a6502ae26fa98e137c34998078a72b0947f2e7071e976e27641a23daeb34",
+            "size": 1047609
+          },
+          "manifest": {
+            "nativecode": [
+              "arm64-v8a",
+              "armeabi-v7a",
+              "x86",
+              "x86_64"
+            ],
+            "versionName": "0.1.0-dev.3",
+            "versionCode": 1006,
+            "usesSdk": {
+              "minSdkVersion": 26,
+              "targetSdkVersion": 35
+            },
+            "signer": {
+              "sha256": [
+                "4b4fadcac0573f9c81d85e8c535c2c2ab4e7f1769bf8e0064f4db37ad5017c56"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.RECORD_AUDIO"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_MICROPHONE"
+              },
+              {
+                "name": "android.permission.POST_NOTIFICATIONS"
+              },
+              {
+                "name": "io.github.fossrevive.stt.dev.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "io.github.fossrevive.toggles.dev": {
+      "metadata": {
+        "added": 1797670774000,
+        "categories": [
+          "System",
+          "Theming"
+        ],
+        "issueTracker": "https://github.com/fossrevive/madhu-toggles/issues",
+        "lastUpdated": 1797670774000,
+        "license": "AGPL-3.0-or-later",
+        "sourceCode": "https://github.com/fossrevive/madhu-toggles",
+        "webSite": "https://github.com/fossrevive",
+        "authorEmail": "fossrevive@proton.me",
+        "authorName": "FOSSRevive",
+        "name": {
+          "en-US": "Madhu Toggles"
+        },
+        "summary": {
+          "en-US": "Custom Quick Settings toggles utility (100% offline, zero Internet)."
+        },
+        "description": {
+          "en-US": "Madhu Toggles adds lightweight, privacy-respecting Quick Settings utility tiles to Android.\n\nHighlights:\n- 100% offline with zero INTERNET permission and zero background telemetry.\n- Built on FOSSRevive modular contracts and signed with persistent Dev keys for clean updates.\n\nTrack: Dev pre-release (v0.1.x-dev).\n"
+        },
+        "icon": {
+          "en-US": {
+            "name": "/io.github.fossrevive.toggles.dev/en-US/icon_F7fkbetVVH8CAenAoAUh3ckBxrKZJPCDmIXdVLgMES4=.png",
+            "sha256": "17b7e46deb55547f0201e9c0a00521ddc901c6b29924f0839885dd54b80c112e",
+            "size": 12342
+          }
+        },
+        "preferredSigner": "bf151d46b8059cbab910929b4adf5d810bdd8233d258bd2e5159fd731aa663d8"
+      },
+      "versions": {
+        "e384fdd1ff362e77ea6114fba9448950087a2dd732cb919e658bf32b505f5f6a": {
+          "added": 1797670774000,
+          "file": {
+            "name": "/madhu-toggles-v0.1.0-dev.3.apk",
+            "sha256": "e384fdd1ff362e77ea6114fba9448950087a2dd732cb919e658bf32b505f5f6a",
+            "size": 1250725
+          },
+          "manifest": {
+            "nativecode": [
+              "arm64-v8a",
+              "armeabi-v7a",
+              "x86",
+              "x86_64"
+            ],
+            "versionName": "0.1.0-dev.3",
+            "versionCode": 1006,
+            "usesSdk": {
+              "minSdkVersion": 26,
+              "targetSdkVersion": 35
+            },
+            "signer": {
+              "sha256": [
+                "bf151d46b8059cbab910929b4adf5d810bdd8233d258bd2e5159fd731aa663d8"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.WRITE_SETTINGS"
+              },
+              {
+                "name": "android.permission.ACCESS_NOTIFICATION_POLICY"
+              },
+              {
+                "name": "io.github.fossrevive.toggles.dev.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+              },
+              {
+                "name": "moe.shizuku.manager.permission.API_V23"
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

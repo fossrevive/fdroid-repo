@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FOSSRevive — Maturity-Gated F-Droid Repo &amp; Obtainium Setup</title>
+  <style>
+    :root { --bg:#0d1117; --card:#161b22; --border:#30363d; --text:#e6edf3; --muted:#8b949e; --accent:#2f81f7; --green:#238636; --purple:#7c3aed; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
+    .wrap { max-width:920px; margin:0 auto; padding:24px 16px 48px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px; margin-bottom:18px; }
+    .grid2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:16px; margin-bottom:18px; }
+    .grid2 .card { margin-bottom:0; }
+    .pill { display:inline-block; font-size:0.78rem; font-weight:700; padding:3px 9px; border-radius:999px; margin-bottom:8px; }
+    .pill.pub { background:#122d1e; color:#56d364; border:1px solid #238636; } .pill.dev { background:#23163a; color:#c4b5fd; border:1px solid #7c3aed; }
+    h1 { margin:0 0 6px; font-size:1.7rem; } h2 { margin:0 0 10px; font-size:1.22rem; } .muted { color:var(--muted); }
+    .cta-row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:12px 0; }
+    .btn { display:inline-block; background:var(--green); color:#fff; text-decoration:none; font-weight:600; padding:10px 15px; border-radius:10px; }
+    .btn.dev { background:var(--purple); } .btn.alt { background:var(--accent); } .btn.ghost { background:#21262d; border:1px solid var(--border); color:var(--text); }
+    .qr-wrap { display:flex; flex-wrap:wrap; gap:14px; align-items:center; margin-top:12px; }
+    .qr-wrap img { width:156px; height:156px; background:#fff; padding:6px; border-radius:10px; }
+    code { background:#0b0f14; border:1px solid var(--border); padding:2px 6px; border-radius:6px; font-size:0.86em; word-break:break-all; }
+    table { width:100%; border-collapse:collapse; margin-top:8px; } th, td { text-align:left; padding:10px 8px; border-bottom:1px solid var(--border); vertical-align:top; }
+    a { color:#58a6ff; } ol, ul { padding-left:20px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card" id="top">
+      <h1>FOSSRevive Maturity-Gated F-Droid Repository</h1>
+      <p class="muted">Official (<code>/repo</code>) carries public Beta &amp; General releases only; Dev (<code>/dev/repo</code>) carries dev &amp; pre-release/alpha builds across all 6 apps, with up to 5 past releases per app.</p>
+      <div class="cta-row"><a class="btn alt" href="#obtainium">Obtainium 1-Tap Setup</a><a class="btn ghost" href="#channels-guide">How to Add &amp; Switch Channels</a><a class="btn ghost" href="https://github.com/fossrevive">GitHub Release Hub</a><a class="btn ghost" href="https://t.me/fossrevive/3">Telegram Releases</a></div>
+    </div>
+    <div class="grid2" id="fdroid">
+      <div class="card" id="official-channel">
+        <span class="pill pub">CHANNEL 1 · BETA &amp; GENERAL (/repo)</span>
+        <h2>FOSSRevive Official Repo (1 Apps)</h2>
+        <p class="muted">Public Beta &amp; General releases only — zero raw dev duplicate entries when Dev Repo is also enabled.</p>
+        <div class="cta-row"><a class="btn" href="fdroidrepos://fossrevive.github.io/fdroid-repo/repo?fingerprint=342B1F28E7F7FF04F4550EF6032603E01D350E51BAC4F49771D453E9043C7E90">+ Add Official Repo</a></div>
+        <div class="qr-wrap"><img src="fdroid-qr.png" alt="Official F-Droid QR" /><div><p><strong>Repo URL:</strong><br><code>https://fossrevive.github.io/fdroid-repo/repo</code></p><p><strong>Fingerprint (SHA-256):</strong><br><code>342B 1F28 E7F7 FF04 F455 0EF6 0326 03E0 1D35 0E51 BAC4 F497 71D4 53E9 043C 7E90</code></p></div></div>
+      </div>
+      <div class="card" id="dev-channel">
+        <span class="pill dev">CHANNEL 2 · DEV &amp; ALPHA (/dev/repo)</span>
+        <h2>FOSSRevive Dev &amp; All-Variants Repo (6 Apps)</h2>
+        <p class="muted">Dev &amp; pre-release/alpha builds across all 6 apps (incl. Madhu Assistant &amp; DB Viewer) + past release history.</p>
+        <div class="cta-row"><a class="btn dev" href="fdroidrepos://fossrevive.github.io/fdroid-repo/dev/repo?fingerprint=342B1F28E7F7FF04F4550EF6032603E01D350E51BAC4F49771D453E9043C7E90">+ Add Dev Repo</a></div>
+        <div class="qr-wrap"><img src="fdroid-dev-qr.png" alt="Dev F-Droid QR" /><div><p><strong>Repo URL:</strong><br><code>https://fossrevive.github.io/fdroid-repo/dev/repo</code></p><p><strong>Fingerprint (SHA-256):</strong><br><code>342B 1F28 E7F7 FF04 F455 0EF6 0326 03E0 1D35 0E51 BAC4 F497 71D4 53E9 043C 7E90</code></p></div></div>
+      </div>
+    </div>
+    <div class="card" id="channels-guide">
+      <h2>How to Add Channels, View Past Releases &amp; Switch Builds</h2>
+      <ol><li><strong>Add a Channel (1-Tap or Manual):</strong> Tap <em>+ Add Official Repo</em> (<code>/repo</code>) or <em>+ Add Dev Repo</em> (<code>/dev/repo</code>) above (or paste Repo URL + Fingerprint into <strong>Neo Store / F-Droid / Droid-ify &rarr; Repositories &rarr; +</strong>), then pull down to refresh.</li>
+      <li><strong>Maturity Separation Without Dev Duplicates:</strong> <code>/repo</code> serves Beta &amp; General releases only, while <code>/dev/repo</code> serves <code>dev</code> &amp; pre-release/alpha builds — enabling both together adds dev/all-variant builds without duplicating <code>0.1.x-dev</code> rows.</li>
+      <li><strong>Past Releases &amp; Rollback:</strong> Open any app &rarr; scroll to <strong>Releases</strong> to see up to 5 past indexed versions and install or roll back cleanly.</li>
+      <li><strong>One-Time Upgrade Note (v0.1.0-dev.1 &rarr; v0.1.0-dev.2+):</strong> The initial <code>v0.1.0-dev.1</code> build of Madhu QR / Assistant used a temporary debug cert. Uninstall <code>dev.1</code> once before installing persistent-signed <code>0.1.0-dev.2</code>; all future updates upgrade in-place.</li></ol>
+    </div>
+    <div class="card" id="obtainium">
+      <h2>Obtainium — 1-Tap Setup &amp; JSON Download</h2>
+      <div class="cta-row"><a class="btn alt" href="obtainium://apps/%5B%7B%22id%22%3A%22io.github.fossrevive.madhumangal.beta%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Ffossrevive%2Fmadhumangal%22%2C%22author%22%3A%22fossrevive%22%2C%22name%22%3A%22Madhumangal%20Beta%22%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3A%20true%2C%20%5C%22fallbackToOlderReleases%5C%22%3A%20true%2C%20%5C%22apkFilterRegEx%5C%22%3A%20%5C%22arm64-v8a%5C%5C%5C%5C.apk%24%5C%22%2C%20%5C%22versionExtractionRegEx%5C%22%3A%20%5C%22%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%7D%2C%7B%22id%22%3A%22io.github.fossrevive.qr%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Ffossrevive%2Fmadhu-qr%22%2C%22author%22%3A%22fossrevive%22%2C%22name%22%3A%22Madhu%20QR%20%28Dev%29%22%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3A%20true%2C%20%5C%22fallbackToOlderReleases%5C%22%3A%20true%7D%22%2C%22overrideSource%22%3A%22GitHub%22%7D%2C%7B%22id%22%3A%22io.github.fossrevive.stt%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Ffossrevive%2Fmadhu-stt%22%2C%22author%22%3A%22fossrevive%22%2C%22name%22%3A%22Madhu%20STT%20%28Dev%29%22%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3A%20true%2C%20%5C%22fallbackToOlderReleases%5C%22%3A%20true%7D%22%2C%22overrideSource%22%3A%22GitHub%22%7D%2C%7B%22id%22%3A%22io.github.fossrevive.toggles%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Ffossrevive%2Fmadhu-toggles%22%2C%22author%22%3A%22fossrevive%22%2C%22name%22%3A%22Madhu%20Toggles%20%28Dev%29%22%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3A%20true%2C%20%5C%22fallbackToOlderReleases%5C%22%3A%20true%7D%22%2C%22overrideSource%22%3A%22GitHub%22%7D%2C%7B%22id%22%3A%22io.github.fossrevive.assistant%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Ffossrevive%2Fmadhu-assistant%22%2C%22author%22%3A%22fossrevive%22%2C%22name%22%3A%22Madhu%20Assistant%20%28Dev%29%22%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3A%20true%2C%20%5C%22fallbackToOlderReleases%5C%22%3A%20true%7D%22%2C%22overrideSource%22%3A%22GitHub%22%7D%2C%7B%22id%22%3A%22io.github.fossrevive.dbviewer%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Ffossrevive%2Fmadhu-db-viewer%22%2C%22author%22%3A%22fossrevive%22%2C%22name%22%3A%22Madhu%20DB%20Viewer%20%28Dev%29%22%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3A%20true%2C%20%5C%22fallbackToOlderReleases%5C%22%3A%20true%7D%22%2C%22overrideSource%22%3A%22GitHub%22%7D%5D">+ Open in Obtainium (All 6 Apps)</a><a class="btn ghost" href="fossrevive-obtainium.json" download="fossrevive-obtainium.json">Download fossrevive-obtainium.json</a><a class="btn ghost" href="https://github.com/ImranR98/Obtainium/releases">Get Obtainium</a></div>
+      <ol><li><strong>Fastest (Obtainium installed):</strong> Tap <em>+ Open in Obtainium (All 6 Apps)</em> and confirm import.</li><li><strong>Manual JSON Import:</strong> Tap <em>Download fossrevive-obtainium.json</em>, then open <strong>Obtainium</strong> &rarr; <em>Import/Export</em> &rarr; <em>Obtainium Import</em> and pick the downloaded file.</li></ol>
+    </div>
+    <div class="card" id="apps">
+      <h2>Indexed Apps &amp; Channels (7 Packages)</h2><table><thead><tr><th>App</th><th>Package ID</th><th>Channels &amp; Versions</th><th>Releases</th></tr></thead><tbody><tr><td><strong>Madhumangal Beta</strong><br><small>Offline-first AI assistant with on-screen OCR, QR scan, and local voice.</small></td><td><code>io.github.fossrevive.madhumangal.beta</code></td><td>Official Channel Only (/repo)<br><small><code>v0.2.0-beta.7</code>, <code>v0.2.0-beta.6</code> (2 ver)</small></td><td><a href='https://github.com/fossrevive/madhumangal/releases'>Releases</a></td></tr><tr><td><strong>Madhumangal Dev</strong><br><small>Offline-first AI assistant with on-screen OCR, QR scan, and local voice.</small></td><td><code>io.github.fossrevive.madhumangal.dev</code></td><td>Dev Channel Only (/dev/repo)<br><small><code>dev-20261217-1150</code>, <code>dev-20261217-1120</code> (2 ver)</small></td><td><a href='https://github.com/fossrevive/madhumangal/releases'>Releases</a></td></tr><tr><td><strong>Madhu QR</strong><br><small>Material 3 zero-permission on-screen UPI &amp; QR scanner (no Internet, no Camera).</small></td><td><code>io.github.fossrevive.qr.dev</code></td><td>Dev Channel Only (/dev/repo)<br><small><code>v0.1.0-dev.11</code>, <code>v0.1.0-dev.10</code>, <code>v0.1.0-dev.4</code> (3 ver)</small></td><td><a href='https://github.com/fossrevive/madhu-qr/releases'>Releases</a></td></tr><tr><td><strong>Madhu STT</strong><br><small>Shared offline Sherpa-ONNX speech-to-text &amp; speaker diarization plugin.</small></td><td><code>io.github.fossrevive.stt.dev</code></td><td>Dev Channel Only (/dev/repo)<br><small><code>v0.1.0-dev.3</code> (1 ver)</small></td><td><a href='https://github.com/fossrevive/madhu-stt/releases'>Releases</a></td></tr><tr><td><strong>Madhu Toggles</strong><br><small>Custom Quick Settings toggles utility (100% offline, zero Internet).</small></td><td><code>io.github.fossrevive.toggles.dev</code></td><td>Dev Channel Only (/dev/repo)<br><small><code>v0.1.0-dev.3</code> (1 ver)</small></td><td><a href='https://github.com/fossrevive/madhu-toggles/releases'>Releases</a></td></tr><tr><td><strong>Madhu Assistant</strong><br><small>Material 3 modular multi-assistant &amp; plugin hub (zero Internet).</small></td><td><code>io.github.fossrevive.assistant.dev</code></td><td>Dev Channel Only (/dev/repo)<br><small><code>v0.1.0-dev.4</code> (1 ver)</small></td><td><a href='https://github.com/fossrevive/madhu-assistant/releases'>Releases</a></td></tr><tr><td><strong>Madhu DB Viewer</strong><br><small>Offline SQLite &amp; Room developer database inspector (zero Internet).</small></td><td><code>io.github.fossrevive.dbviewer.dev</code></td><td>Dev Channel Only (/dev/repo)<br><small><code>v0.1.0-dev.3</code> (1 ver)</small></td><td><a href='https://github.com/fossrevive/madhu-db-viewer/releases'>Releases</a></td></tr></tbody></table>
+    </div>
+    <div class="card" id="tracks"><h2>Release Tracks &amp; ABI Guide</h2><ul>
+      <li><strong>General / Stable (<code>v1.0+</code>):</strong> Go-to for all general users (<code>/repo</code>, upcoming).</li>
+      <li><strong>Beta (<code>v0.2.x-beta</code>):</strong> Early public testing release — more stable than Dev/Alpha (<code>/repo</code> &amp; <code>/dev/repo</code>).</li>
+      <li><strong>Dev / Alpha (<code>v0.1.x-dev</code> &amp; pre-releases):</strong> Rolling development &amp; early builds (<code>/dev/repo</code>).</li>
+      <li><strong>ABI Tip:</strong> F-Droid &amp; Obtainium select the right ABI automatically (<code>arm64-v8a</code> for 95%+ of phones).</li>
+    </ul><p><strong>Feedback:</strong> <a href="mailto:fossrevive@proton.me">fossrevive@proton.me</a></p></div>
+  </div>
+</body>
+</html>
