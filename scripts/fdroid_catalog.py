@@ -164,19 +164,20 @@ APPS_CFG = [
     },
     {
         "slug": "fossrevive/madhu-db-viewer",
-        "name": "Madhu DB Viewer",
-        "fallback_pkg": "io.github.fossrevive.dbviewer",
+        "name": "Madhu DataLab",
+        "fallback_pkg": "io.github.fossrevive.datalab",
         "fallback_tag": "v0.1.0-dev",
         "prefer_beta": False,
-        "badge": "DB",
+        "badge": "DL",
         "color": (217, 119, 6),
         "categories": ["Development", "System"],
-        "summary": "Offline SQLite & Room developer database inspector (zero Internet).",
+        "summary": "Offline embeddings, local training data & microscopic SQLite/Room storage lab.",
         "description": (
-            "Madhu DB Viewer lets developers inspect local SQLite and Room databases on-device with zero network permissions.\n\n"
+            "Madhu DataLab (formerly Madhu DB Viewer) lets developers inspect vector embeddings, local training data, and SQLite/Room databases on-device with zero network permissions.\n\n"
             "Highlights:\n"
-            "- 100% offline inspection with zero INTERNET permission.\n"
-            "- Companion developer tool for the FOSSRevive Android ecosystem.\n\n"
+            "- 100% offline SAF inspection with zero INTERNET or STORAGE permissions.\n"
+            "- Microscopic storage stats, Room schema hashes, and mandatory Tink secret redaction.\n"
+            "- Companion developer lab for the FOSSRevive Android ecosystem (io.github.fossrevive.datalab / .dev / .beta).\n\n"
             "Track: Dev pre-release (v0.1.x-dev)."
         ),
     },
@@ -184,7 +185,7 @@ APPS_CFG = [
         "slug": "fossrevive/unexpected-next",
         "name": "Unexpected Keyboard Next",
         "dev_name": "Unexpected Keyboard Next Dev",
-        "fallback_pkg": "io.github.fossrevive.unexpectednext",
+        "fallback_pkg": "io.github.fossrevive.keyboard.uk",
         "fallback_tag": "v0.1.0-dev.1",
         "prefer_beta": True,
         "badge": "UK",
@@ -195,7 +196,7 @@ APPS_CFG = [
             "Unexpected Keyboard Next is FOSSRevive's maintained fork of Unexpected Keyboard with zero telemetry.\n\n"
             "Highlights:\n"
             "- Corner-swipe symbol entry, customizable layouts, and offline SAF JSON backup/restore for pinned clipboards.\n"
-            "- Side-by-side package ID (io.github.fossrevive.unexpectednext / .dev) that never conflicts with upstream juloo.keyboard2.\n"
+            "- Side-by-side package ID (io.github.fossrevive.keyboard.uk / .dev) that never conflicts with upstream juloo.keyboard2.\n"
             "- Nightly builds (nightly-*) are distributed via Obtainium only and strictly excluded from F-Droid repos.\n\n"
             "Track: Beta/General on /repo and Dev pre-releases on /dev/repo."
         ),

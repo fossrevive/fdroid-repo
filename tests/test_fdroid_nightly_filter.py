@@ -94,7 +94,10 @@ class TestFdroidNightlyFilter(unittest.TestCase):
         self.assertIn(slug, self.official_ch["app_slugs"])
         self.assertIn(slug, self.dev_ch["app_slugs"])
         app = cat.APPS_BY_SLUG[slug]
-        self.assertEqual(app["fallback_pkg"], "io.github.fossrevive.unexpectednext")
+        self.assertEqual(app["fallback_pkg"], "io.github.fossrevive.keyboard.uk")
+        datalab = cat.APPS_BY_SLUG["fossrevive/madhu-db-viewer"]
+        self.assertEqual(datalab["fallback_pkg"], "io.github.fossrevive.datalab")
+        self.assertEqual(datalab["name"], "Madhu DataLab")
         off_sel = builder.select_releases(
             self.releases,
             prefer_beta=bool(app["prefer_beta"]),
