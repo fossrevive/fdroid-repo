@@ -39,6 +39,7 @@ CHANNELS_CFG = [
             "fossrevive/madhu-qr",
             "fossrevive/madhu-stt",
             "fossrevive/madhu-toggles",
+            "fossrevive/unexpected-next",
         ],
     },
     {
@@ -46,7 +47,7 @@ CHANNELS_CFG = [
         "subdir": "dev/repo",
         "url": DEV_REPO_URL,
         "repo_name": "FOSSRevive Dev & All-Variants Repo",
-        "repo_description": "Dev & pre-release/alpha builds across all 6 FOSSRevive apps (including Madhu Assistant & DB Viewer).",
+        "repo_description": "Dev & pre-release/alpha builds across all 7 FOSSRevive apps (including Madhu Assistant, DB Viewer & Unexpected Keyboard Next).",
         "badge_text": "DEV",
         "badge_color": (124, 58, 237),
         "qr_filename": "fdroid-dev-qr.png",
@@ -62,6 +63,7 @@ CHANNELS_CFG = [
             "fossrevive/madhu-toggles",
             "fossrevive/madhu-assistant",
             "fossrevive/madhu-db-viewer",
+            "fossrevive/unexpected-next",
         ],
     },
 ]
@@ -178,6 +180,26 @@ APPS_CFG = [
             "Track: Dev pre-release (v0.1.x-dev)."
         ),
     },
+    {
+        "slug": "fossrevive/unexpected-next",
+        "name": "Unexpected Keyboard Next",
+        "dev_name": "Unexpected Keyboard Next Dev",
+        "fallback_pkg": "io.github.fossrevive.unexpectednext",
+        "fallback_tag": "v0.1.0-dev.1",
+        "prefer_beta": True,
+        "badge": "UK",
+        "color": (16, 185, 129),
+        "categories": ["Writing", "System"],
+        "summary": "Privacy-focused swipe-corner keyboard fork with offline clipboard pins & extras.",
+        "description": (
+            "Unexpected Keyboard Next is FOSSRevive's maintained fork of Unexpected Keyboard with zero telemetry.\n\n"
+            "Highlights:\n"
+            "- Corner-swipe symbol entry, customizable layouts, and offline SAF JSON backup/restore for pinned clipboards.\n"
+            "- Side-by-side package ID (io.github.fossrevive.unexpectednext / .dev) that never conflicts with upstream juloo.keyboard2.\n"
+            "- Nightly builds (nightly-*) are distributed via Obtainium only and strictly excluded from F-Droid repos.\n\n"
+            "Track: Beta/General on /repo and Dev pre-releases on /dev/repo."
+        ),
+    },
 ]
 
 APPS_BY_SLUG = {a["slug"]: a for a in APPS_CFG}
@@ -291,7 +313,7 @@ def render_index_html(channels_built: list[dict], fp_spaced: str, obtainium_deep
         '    table { width:100%; border-collapse:collapse; margin-top:8px; } th, td { text-align:left; padding:10px 8px; border-bottom:1px solid var(--border); vertical-align:top; }\n'
         '    a { color:#58a6ff; } ol, ul { padding-left:20px; }\n  </style>\n</head>\n<body>\n  <div class="wrap">\n'
         '    <div class="card" id="top">\n      <h1>FOSSRevive Maturity-Gated F-Droid Repository</h1>\n'
-        '      <p class="muted">Official (<code>/repo</code>) carries public Beta &amp; General releases only; Dev (<code>/dev/repo</code>) carries dev &amp; pre-release/alpha builds across all 6 apps, with up to 5 past releases per app.</p>\n'
+        '      <p class="muted">Official (<code>/repo</code>) carries public Beta &amp; General releases only; Dev (<code>/dev/repo</code>) carries dev &amp; pre-release/alpha builds across all 7 apps, with up to 5 past releases per app.</p>\n'
         '      <div class="cta-row"><a class="btn alt" href="#obtainium">Obtainium 1-Tap Setup</a><a class="btn ghost" href="#channels-guide">How to Add &amp; Switch Channels</a><a class="btn ghost" href="https://github.com/fossrevive">GitHub Release Hub</a><a class="btn ghost" href="https://t.me/fossrevive/3">Telegram Releases</a></div>\n'
         '    </div>\n    <div class="grid2" id="fdroid">\n'
         '      <div class="card" id="official-channel">\n        <span class="pill pub">CHANNEL 1 · BETA &amp; GENERAL (/repo)</span>\n'
@@ -301,7 +323,7 @@ def render_index_html(channels_built: list[dict], fp_spaced: str, obtainium_deep
         f'        <div class="qr-wrap"><img src="{html.escape(official["qr_filename"], quote=True)}" alt="Official F-Droid QR" /><div><p><strong>Repo URL:</strong><br><code>{html.escape(official["url"])}</code></p><p><strong>Fingerprint (SHA-256):</strong><br><code>{fp_spaced}</code></p></div></div>\n'
         '      </div>\n      <div class="card" id="dev-channel">\n        <span class="pill dev">CHANNEL 2 · DEV &amp; ALPHA (/dev/repo)</span>\n'
         f'        <h2>{html.escape(dev["repo_name"])} ({len(dev["apps"])} Apps)</h2>\n'
-        '        <p class="muted">Dev &amp; pre-release/alpha builds across all 6 apps (incl. Madhu Assistant &amp; DB Viewer) + past release history.</p>\n'
+        '        <p class="muted">Dev &amp; pre-release/alpha builds across all 7 apps (incl. Madhu Assistant, DB Viewer &amp; Unexpected Keyboard Next) + past release history.</p>\n'
         f'        <div class="cta-row"><a class="btn dev" href="{html.escape(dev["add_uri"], quote=True)}">+ Add Dev Repo</a></div>\n'
         f'        <div class="qr-wrap"><img src="{html.escape(dev["qr_filename"], quote=True)}" alt="Dev F-Droid QR" /><div><p><strong>Repo URL:</strong><br><code>{html.escape(dev["url"])}</code></p><p><strong>Fingerprint (SHA-256):</strong><br><code>{fp_spaced}</code></p></div></div>\n'
         '      </div>\n    </div>\n'
@@ -311,8 +333,8 @@ def render_index_html(channels_built: list[dict], fp_spaced: str, obtainium_deep
         '      <li><strong>Past Releases &amp; Rollback:</strong> Open any app &rarr; scroll to <strong>Releases</strong> to see up to 5 past indexed versions and install or roll back cleanly.</li>\n'
         '      <li><strong>One-Time Upgrade Note (v0.1.0-dev.1 &rarr; v0.1.0-dev.2+):</strong> The initial <code>v0.1.0-dev.1</code> build of Madhu QR / Assistant used a temporary debug cert. Uninstall <code>dev.1</code> once before installing persistent-signed <code>0.1.0-dev.2</code>; all future updates upgrade in-place.</li></ol>\n'
         '    </div>\n    <div class="card" id="obtainium">\n      <h2>Obtainium — 1-Tap Setup &amp; JSON Download</h2>\n'
-        f'      <div class="cta-row"><a class="btn alt" href="{html.escape(obtainium_deep_uri, quote=True)}">+ Open in Obtainium (All 6 Apps)</a><a class="btn ghost" href="fossrevive-obtainium.json" download="fossrevive-obtainium.json">Download fossrevive-obtainium.json</a><a class="btn ghost" href="https://github.com/ImranR98/Obtainium/releases">Get Obtainium</a></div>\n'
-        '      <ol><li><strong>Fastest (Obtainium installed):</strong> Tap <em>+ Open in Obtainium (All 6 Apps)</em> and confirm import.</li><li><strong>Manual JSON Import:</strong> Tap <em>Download fossrevive-obtainium.json</em>, then open <strong>Obtainium</strong> &rarr; <em>Import/Export</em> &rarr; <em>Obtainium Import</em> and pick the downloaded file.</li></ol>\n'
+        f'      <div class="cta-row"><a class="btn alt" href="{html.escape(obtainium_deep_uri, quote=True)}">+ Open in Obtainium (All 7 Apps)</a><a class="btn ghost" href="fossrevive-obtainium.json" download="fossrevive-obtainium.json">Download fossrevive-obtainium.json</a><a class="btn ghost" href="https://github.com/ImranR98/Obtainium/releases">Get Obtainium</a></div>\n'
+        '      <ol><li><strong>Fastest (Obtainium installed):</strong> Tap <em>+ Open in Obtainium (All 7 Apps)</em> and confirm import.</li><li><strong>Manual JSON Import:</strong> Tap <em>Download fossrevive-obtainium.json</em>, then open <strong>Obtainium</strong> &rarr; <em>Import/Export</em> &rarr; <em>Obtainium Import</em> and pick the downloaded file.</li></ol>\n'
         '    </div>\n    <div class="card" id="apps">\n'
         f'      <h2>Indexed Apps &amp; Channels ({len(all_apps)} Packages)</h2><table><thead><tr><th>App</th><th>Package ID</th><th>Channels &amp; Versions</th><th>Releases</th></tr></thead><tbody>{"".join(rows_html)}</tbody></table>\n'
         '    </div>\n    <div class="card" id="tracks"><h2>Release Tracks &amp; ABI Guide</h2><ul>\n'

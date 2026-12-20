@@ -88,6 +88,35 @@ class TestFdroidNightlyFilter(unittest.TestCase):
         self.assertNotIn("v0.1.0-beta.1", tags)
         self.assertNotIn("v1.0.0", tags)
 
+    def test_unexpected_next_registered_and_excludes_nightly(self) -> None:
+        slug = "fossrevive/unexpected-next"
+        self.assertIn(slug, cat.APPS_BY_SLUG)
+        self.assertIn(slug, self.official_ch["app_slugs"])
+        self.assertIn(slug, self.dev_ch["app_slugs"])
+        app = cat.APPS_BY_SLUG[slug]
+        self.assertEqual(app["fallback_pkg"], "io.github.fossrevive.unexpectednext")
+        off_sel = builder.select_releases(
+            self.releases,
+            prefer_beta=bool(app["prefer_beta"]),
+            include_ephemeral=bool(self.official_ch["include_ephemeral"]),
+            require_mature_track=bool(self.official_ch.get("require_mature_track", False)),
+            exclude_mature_track=bool(self.official_ch.get("exclude_mature_track", False)),
+            max_releases=10,
+        )
+        dev_sel = builder.select_releases(
+            self.releases,
+            prefer_beta=bool(app["prefer_beta"]),
+            include_ephemeral=bool(self.dev_ch["include_ephemeral"]),
+            require_mature_track=bool(self.dev_ch.get("require_mature_track", False)),
+            exclude_mature_track=bool(self.dev_ch.get("exclude_mature_track", False)),
+            max_releases=10,
+        )
+        for sel in (off_sel, dev_sel):
+            tags = [r["tag_name"] for r in sel]
+            self.assertNotIn("nightly-123", tags)
+            self.assertNotIn("NIGHTLY-456", tags)
+            self.assertNotIn("nightly-beta-1", tags)
+
 
 if __name__ == "__main__":
     unittest.main()
