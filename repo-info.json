@@ -1,0 +1,86 @@
+{
+  "repo_url": "https://fossrevive.github.io/fdroid-repo/repo",
+  "fingerprint": "342B1F28E7F7FF04F4550EF6032603E01D350E51BAC4F49771D453E9043C7E90",
+  "add_uri": "fdroidrepos://fossrevive.github.io/fdroid-repo/repo?fingerprint=342B1F28E7F7FF04F4550EF6032603E01D350E51BAC4F49771D453E9043C7E90",
+  "apps_count": 1,
+  "channels": {
+    "official": {
+      "repo_name": "FOSSRevive Official Repo",
+      "repo_url": "https://fossrevive.github.io/fdroid-repo/repo",
+      "add_uri": "fdroidrepos://fossrevive.github.io/fdroid-repo/repo?fingerprint=342B1F28E7F7FF04F4550EF6032603E01D350E51BAC4F49771D453E9043C7E90",
+      "apps_count": 1,
+      "apps": [
+        {
+          "pkg_id": "io.github.fossrevive.madhumangal.beta",
+          "tags": [
+            "v0.2.0-beta.7",
+            "v0.2.0-beta.6"
+          ],
+          "versions_count": 2
+        }
+      ]
+    },
+    "dev": {
+      "repo_name": "FOSSRevive Dev & All-Variants Repo",
+      "repo_url": "https://fossrevive.github.io/fdroid-repo/dev/repo",
+      "add_uri": "fdroidrepos://fossrevive.github.io/fdroid-repo/dev/repo?fingerprint=342B1F28E7F7FF04F4550EF6032603E01D350E51BAC4F49771D453E9043C7E90",
+      "apps_count": 7,
+      "apps": [
+        {
+          "pkg_id": "io.github.fossrevive.madhumangal.dev",
+          "tags": [
+            "dev-20261217-1150",
+            "dev-20261217-1120"
+          ],
+          "versions_count": 2
+        },
+        {
+          "pkg_id": "io.github.fossrevive.qr.dev",
+          "tags": [
+            "v0.1.0-dev.11",
+            "v0.1.0-dev.10",
+            "v0.1.0-dev.4"
+          ],
+          "versions_count": 3
+        },
+        {
+          "pkg_id": "io.github.fossrevive.stt.dev",
+          "tags": [
+            "v0.1.0-dev.3"
+          ],
+          "versions_count": 1
+        },
+        {
+          "pkg_id": "io.github.fossrevive.toggles.dev",
+          "tags": [
+            "v0.1.0-dev.3"
+          ],
+          "versions_count": 1
+        },
+        {
+          "pkg_id": "io.github.fossrevive.assistant.dev",
+          "tags": [
+            "v0.1.0-dev.4"
+          ],
+          "versions_count": 1
+        },
+        {
+          "pkg_id": "io.github.fossrevive.dbviewer.dev",
+          "tags": [
+            "v0.1.0-dev.3"
+          ],
+          "versions_count": 1
+        },
+        {
+          "pkg_id": "io.github.fossrevive.unexpectednext.dev",
+          "tags": [
+            "v0.1.0-dev.6",
+            "v0.1.0-dev.5",
+            "v0.1.0-dev.4"
+          ],
+          "versions_count": 3
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<fdroid>
+	<repo icon="fdroid-icon.png" name="FOSSRevive Official Repo" pubkey="3082053a30820322a003020102021427251deae887b2ab7a3bea05da442cf2a1c50df6300d06092a864886f70d01010b050030563120301e06035504030c17464f535352657669766520462d44726f6964205265706f3110300e060355040b0c07416e64726f696431133011060355040a0c0a464f5353526576697665310b300906035504061302494e3020170d3236313231323139303633395a180f32303531313230373139303633395a30563120301e06035504030c17464f535352657669766520462d44726f6964205265706f3110300e060355040b0c07416e64726f696431133011060355040a0c0a464f5353526576697665310b300906035504061302494e30820222300d06092a864886f70d01010105000382020f003082020a02820201008689318abe718aa00667663120494c5f26f23ec6c9fcadf151a08c76fb820117bfdee31f8cfe789b44a1e87c4fab971a911bbedf0e1e0f908caebb4d05e2b7c81ed958376ff4aa68d79f644da4fd60600cc237c6a61171ce7fce4837cb93875152f7b41a12494a4c39542299e2f8179c1dd6920db1d8dda008f56209d4480321257ffe0cc5830ac81e150fb501cb3028185a7955180653d39b90a1d4957249c8464c210014d7ab7156fc2d663925be5f2ab92f3eb678b13fb9ce8c0dda32165c5f0c936f9f6366026675bf26c03c4f1c6ed1a42b81e22cb860973be62b5157c7dd922aaee4fd4fae44c99ea35418fb8e5dffaef0e0d7b92837243bc5b9c152e5329eb798dd47c8ed03649885ef830049786349c431090a9a4c59aacceebda611f9d6c64007355aab74ccfd4fbedeb93f7d91d163057b1371a934dce2774b95186583404b06dda9235c28183dd3afc53682f1fe62d94e94ae5126274fdab834244eb763e3b7948ad36974ba51d66608bc2dcbb9c104d3ae36d31a1075a13a6544b6d7d3c005e791e876549fce280a34f391f9eeb99d4943df22fd20c54293ef30064578ebdf6ef324468418db8e55af9b94d453bdf92c66e82fe1e1ef2080a99fdf4322ba28ad3b5775c861fbe87f841c619b10e05d394a18dbf0653c594d4f27ec2cd1f8a7a18de5bfd3ff158d7669d16ab2576a0445ddcb78b3cad211bf1e830203010001300d06092a864886f70d01010b050003820201002b6603f159ed61cf0ce5ffcd8e9bb08aa4dd0b73dc1b914a3ec150fcd58d2c47aede28127a958030d0c51dde0b81f94797d9d6beb598feb8f342fae0be2bc23efdd46a4274b606c4e5773c4b3ad96b4199c04705d0bc2cbda1505da67ed672a4059933f4f2ecf298e735b23a26d56bc38f2a8219ded813b0f939975b05a9168aefd2b537eb2678abd69fb6832ef53b2941fddee64412f9e242a54fd5c60afc7deb9f1f3888bee7e8620fcfeff747ec7593e1c797c8707c654e1ecb3266a748886eb442d9150d202857eb99ace3390a4bc05e3342a13faca76a490e5b15b42fd97260db21afa4fc73533e3273d5a02db0d164cd10bbad68229c7764dba1618d4d9db4787471a4dd3f4cd14d9842fe9e8a7500dbde1e781befab94c8e8908db609d8c253b527d774b5c2231e532c9a6deaea0f43275a6e9470547281148caebc6e5964f5406d85629dff28f1cbf0e6c4978d4b0966d3b47f454b53439d0c775fd62d27f95849a9cc10f187a2552f41c600095912dd0b455f09368ae02282cdb21f2da801fc6aa4e9ed8bc67a06297048067e4374c43dbd5d2391c6f815666540433f37d3a43e537635a3c6245b74f0e6d9dc4ea817dbd57f9018085460b4265d5163279abd64d995d8a971e9049c906296e9a1f3149891dbb3b69e37d07209a70fde5a163f2674f65ec2eda64f4058c53776cbb5db3c16839d8efe0c34b975c5d5" timestamp="1798277623" url="https://fossrevive.github.io/fdroid-repo/repo" version="20002">
+		<description>Public Beta &amp; General releases only (no raw dev builds; up to 5 past releases per app).</description>
+	</repo>
+	<application id="io.github.fossrevive.madhumangal.beta">
+		<id>io.github.fossrevive.madhumangal.beta</id>
+		<added>2026-12-26</added>
+		<lastupdated>2026-12-26</lastupdated>
+		<name>Madhumangal Beta</name>
+		<summary>Offline-first AI assistant with on-screen OCR, QR scan, and local voice.</summary>
+		<desc>Madhumangal is an offline-first, zero-telemetry Android personal assistant built under FOSSRevive.
+
+Highlights:
+- Hands-free on-screen OCR and QR scanning via VoiceInteraction, opt-in Accessibility, Shizuku, or MediaProjection.
+- Modular voice and plugin ecosystem supporting offline Sherpa-ONNX/Vosk STT, calendar/alarm tools, and hybrid local/LAN/cloud LLM routing.
+- Zero-permission suggestions box (fossrevive@proton.me) and persistent Beta signing for clean in-place updates.
+
+Track: Beta (early testing - more stable than Dev; wait for v1.0+ Stable for general production use).
+</desc>
+		<license>AGPL-3.0-or-later</license>
+		<categories>System,Writing,Connectivity</categories>
+		<category>System</category>
+		<web>https://github.com/fossrevive</web>
+		<source>https://github.com/fossrevive/madhumangal</source>
+		<tracker>https://github.com/fossrevive/madhumangal/issues</tracker>
+		<author>FOSSRevive</author>
+		<email>fossrevive@proton.me</email>
+		<marketversion></marketversion>
+		<marketvercode>1007</marketvercode>
+		<package>
+			<version>0.2.0-beta.7</version>
+			<versioncode>1007</versioncode>
+			<apkname>Madhumangal-Beta-0.2.0-beta.7-arm64-v8a.apk</apkname>
+			<hash type="sha256">61998d719415ff5a9f01dc9493625e582ad6cf71450f6cd4b4d511880e4d9e43</hash>
+			<size>15093170</size>
+			<sdkver>26</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2026-12-26</added>
+			<sig>810a2720cb9af7321e3acd1acff26b75</sig>
+			<permissions>ACCESS_BACKGROUND_LOCATION,ACCESS_COARSE_LOCATION,ACCESS_FINE_LOCATION,ACCESS_NETWORK_STATE,CAMERA,CHANGE_WIFI_MULTICAST_STATE,FOREGROUND_SERVICE,FOREGROUND_SERVICE_MEDIA_PROJECTION,FOREGROUND_SERVICE_MICROPHONE,INTERNET,POST_NOTIFICATIONS,READ_CALENDAR,READ_EXTERNAL_STORAGE,RECEIVE_BOOT_COMPLETED,RECORD_AUDIO,REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,SCHEDULE_EXACT_ALARM,SYSTEM_ALERT_WINDOW,WAKE_LOCK,WRITE_CALENDAR,WRITE_EXTERNAL_STORAGE,io.github.fossrevive.madhumangal.beta.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION,moe.shizuku.manager.permission.API_V23</permissions>
+			<uses-permission maxSdkVersion="32" name="android.permission.READ_EXTERNAL_STORAGE"/>
+			<uses-permission maxSdkVersion="29" name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+			<nativecode>arm64-v8a</nativecode>
+		</package>
+		<package>
+			<version>0.2.0-beta.6</version>
+			<versioncode>1006</versioncode>
+			<apkname>Madhumangal-Beta-0.2.0-beta.6-arm64-v8a.apk</apkname>
+			<hash type="sha256">de7e2e9fd1bffafaab583a5050208d115d7a2defca1683e470e745920ee80057</hash>
+			<size>15075165</size>
+			<sdkver>26</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2026-12-26</added>
+			<sig>810a2720cb9af7321e3acd1acff26b75</sig>
+			<permissions>ACCESS_BACKGROUND_LOCATION,ACCESS_COARSE_LOCATION,ACCESS_FINE_LOCATION,ACCESS_NETWORK_STATE,CAMERA,CHANGE_WIFI_MULTICAST_STATE,FOREGROUND_SERVICE,FOREGROUND_SERVICE_MEDIA_PROJECTION,FOREGROUND_SERVICE_MICROPHONE,INTERNET,POST_NOTIFICATIONS,READ_CALENDAR,READ_EXTERNAL_STORAGE,RECEIVE_BOOT_COMPLETED,RECORD_AUDIO,REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,SCHEDULE_EXACT_ALARM,SYSTEM_ALERT_WINDOW,WAKE_LOCK,WRITE_CALENDAR,WRITE_EXTERNAL_STORAGE,io.github.fossrevive.madhumangal.beta.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION,moe.shizuku.manager.permission.API_V23</permissions>
+			<uses-permission maxSdkVersion="32" name="android.permission.READ_EXTERNAL_STORAGE"/>
+			<uses-permission maxSdkVersion="29" name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+			<nativecode>arm64-v8a</nativecode>
+		</package>
+	</application>
+</fdroid>
