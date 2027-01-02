@@ -1,0 +1,52 @@
+{
+  "apps": [
+    {
+      "id": "io.github.fossrevive.madhumangal.beta",
+      "url": "https://github.com/fossrevive/madhumangal",
+      "author": "fossrevive",
+      "name": "Madhumangal Beta",
+      "additionalSettings": "{\"includePrereleases\": true, \"fallbackToOlderReleases\": true, \"apkFilterRegEx\": \"arm64-v8a\\\\.apk$\", \"versionExtractionRegEx\": \"\"}",
+      "overrideSource": "GitHub"
+    },
+    {
+      "id": "io.github.fossrevive.qr",
+      "url": "https://github.com/fossrevive/madhu-qr",
+      "author": "fossrevive",
+      "name": "Madhu QR (Dev)",
+      "additionalSettings": "{\"includePrereleases\": true, \"fallbackToOlderReleases\": true}",
+      "overrideSource": "GitHub"
+    },
+    {
+      "id": "io.github.fossrevive.stt",
+      "url": "https://github.com/fossrevive/madhu-stt",
+      "author": "fossrevive",
+      "name": "Madhu STT (Dev)",
+      "additionalSettings": "{\"includePrereleases\": true, \"fallbackToOlderReleases\": true}",
+      "overrideSource": "GitHub"
+    },
+    {
+      "id": "io.github.fossrevive.toggles",
+      "url": "https://github.com/fossrevive/madhu-toggles",
+      "author": "fossrevive",
+      "name": "Madhu Toggles (Dev)",
+      "additionalSettings": "{\"includePrereleases\": true, \"fallbackToOlderReleases\": true}",
+      "overrideSource": "GitHub"
+    },
+    {
+      "id": "io.github.fossrevive.assistant",
+      "url": "https://github.com/fossrevive/madhu-assistant",
+      "author": "fossrevive",
+      "name": "Madhu Assistant (Dev)",
+      "additionalSettings": "{\"includePrereleases\": true, \"fallbackToOlderReleases\": true}",
+      "overrideSource": "GitHub"
+    },
+    {
+      "id": "io.github.fossrevive.dbviewer",
+      "url": "https://github.com/fossrevive/madhu-db-viewer",
+      "author": "fossrevive",
+      "name": "Madhu DB Viewer (Dev)",
+      "additionalSettings": "{\"includePrereleases\": true, \"fallbackToOlderReleases\": true}",
+      "overrideSource": "GitHub"
+    }
+  ]
+}
